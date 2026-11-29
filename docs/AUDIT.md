@@ -16,13 +16,13 @@
 
 | ข้อสรุปล่าสุด | สิ่งที่ยืนยันได้ | ข้อจำกัด |
 | --- | --- | --- |
-| Task2 สองรอบ | มี source cells 14/16 และ supplied logs cell 18 แล้ว | ยังไม่พิสูจน์ว่าเป็นต้นทาง historical snapshots; ต้องมี arrays/audit CSV และ run receipts |
+| Task2 สองรอบ | มี source cells 14/16 และ supplied logs cell 18; ทีมยืนยันว่า Notebook ชุดนี้ใช้สร้างคะแนนสูงสุด | ยังไม่ independently link saved outputs กับ historical snapshots; ต้องมี artifacts/receipts หากต้องการรับรองแบบรายแถว |
 | Consensus ใหม่/เดิม | ใหม่บันทึก 73+51=124 เทียบ baseline ที่ฝึกใหม่; เดิม replay ตรวจได้ 77+56=133 | ส่วนต่างจำนวน 9 ไม่ใช่ row-level diff 9 ID; baseline ต่างกันและไม่มีผลรายแถวใหม่ |
 | Task2 promotion | ทั้งสองรอบ return `q[k]` แม้ log `promote:false` | source ไม่ได้บังคับ fallback reference เมื่อ gate ไม่ผ่าน; เก็บไว้และไม่แก้ logic ที่เปลี่ยนผลทดลอง |
 | Train+Val | ไม่มี separate val CSV reader; internal CV/lockbox มาจาก train | ยังต้องมี dataset merge/source receipt หรือคำชี้แจงผู้จัด |
 | Task4 | worker schema ชัดและมี logs two folds; cell 32 มี ID set check / `.loc[sample_ids]` | ยังไม่มี actual image CSV/header/hash/mapping artifacts; code+saved output ไม่แทน independent binding check |
 | Task2 order / tasks อื่น | guard hash ของ Task2 ตรง local test order | ยังไม่พิสูจน์ mapping player IDs → ANS; Task1/3/5 ไม่มี fingerprint แบบเดียวกัน |
-| CSV เดิม / คะแนน | replay hash เดิมคงอยู่; 0.82365 ยังเป็นข้อมูลทีมแจ้ง | ไม่อ้างว่า Notebook ใหม่สร้าง CSV/คะแนนนั้น ไม่มี Kaggle receipt ใหม่ |
+| CSV เดิม / คะแนน | replay hash เดิมคงอยู่; ทีมแสดงภาพ Kaggle Submission Details คะแนน 0.82365 และยืนยันว่า Notebook ใหม่ใช้กับรอบคะแนนสูงสุด | ยังไม่มี receipt เก็บใน repository และไม่ independently replay source→CSV ตรงทุกแถว |
 
 ผลตรวจปัจจุบัน **12 Notebook, 78 code cells, 16 embedded programs, 41 copied cells** ผ่าน schema/syntax/hash; original archive ใหม่ยอมรับ saved outputs ตาม SHA-256/manifest ไม่ล้างหรือสร้าง outputs เพิ่ม มี [CI workflow](../.github/workflows/source-integrity.yml) ตาม [CI.md](CI.md) ตรวจแบบไม่ฝึกและดู run จริงบน PR ไม่ถือว่า workflow file เพียงอย่างเดียวเป็น successful run
 

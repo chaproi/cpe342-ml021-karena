@@ -4,6 +4,8 @@
 
 **Public Leaderboard สุดท้าย: 0.82365 ตามข้อมูลที่ทีมแจ้ง** ยังไม่มีภาพ Leaderboard หรือ submission receipt สำหรับตรวจยืนยันคะแนนโดยอิสระ การตรวจครั้งนี้ไม่ฝึกโมเดล ไม่ส่ง Kaggle และไม่สร้างคะแนน Validation เพิ่ม
 
+ใช้ branch `codex/ml021-submission-structure` / PR #1 เป็นฐานส่ง source ภายใน **30 พฤศจิกายน 2026** โค้ดต้นฉบับและผลทำนายเดิมคงไว้ อ่านสถานะผ่าน/รอหลักฐานใน [รายงานตรวจสอบ](docs/AUDIT.md) ก่อน merge; PR scaffold #2 ถูกแทนที่ด้วยงานนี้
+
 ## งานและโมเดลในต้นฉบับ
 
 | โฟลเดอร์ | งาน / target | วิธีในโค้ดเดิม | การประเมิน |
@@ -30,6 +32,7 @@ docs/
   DEPENDENCIES.md         # ที่มาของแต่ละ dependency
   source_manifest.json    # SHA-256 ของต้นฉบับ
   verification.json       # ผลตรวจ CSV replay; ไม่ใช่หลักฐานคะแนน
+  local_archive_audit.json # hashes/schema/ID checks จาก ZIP ในเครื่อง; ไม่มีข้อมูลดิบ
 tools/                    # เครื่องมือจัดไฟล์และตรวจ; ไม่มีโค้ดฝึกโมเดลใหม่
 requirements.txt          # dependencies ของต้นฉบับ; ไม่ใช่ historical lockfile
 requirements-notebooks.txt # เครื่องมือเปิดและตรวจ Notebook
@@ -51,6 +54,14 @@ python tools/check_submission_replay.py
 
 เปิด Notebook ด้วย `jupyter lab` จาก root ของ repository การผ่าน schema/syntax checks หมายถึงไฟล์อ่านได้ด้วย `nbformat` ไม่ได้ยืนยันการรันฝึกครบทุกเซลล์หรือการแสดงผลใน Jupyter UI
 
+หากมี ZIP การแข่งขันและ CSV สุดท้ายอยู่ในเครื่องแล้ว ตรวจเพิ่มโดยอ่านไฟล์เดิมโดยตรงได้ (ใช้กับ path ของตนเอง):
+
+```powershell
+python tools/check_submission_replay.py --competition-zip "C:\path\player-intelligence-system-cpe-342-ml.zip" --reference-csv "C:\path\submission_last_try_task2_consensus.csv"
+```
+
+ตัวตรวจจะรันทั้งสอง implementation ของ CSV consensus/replay จาก archive โดยเปลี่ยนเฉพาะ input/output paths เป็น temporary files แล้วเทียบ bytes, ตรวจ sample ID order, Task4 numeric examples และ schema/จำนวนแถวของ test ใน ZIP โดยไม่แตกภาพหรือฝึกโมเดล ผลตรวจในเครื่องครั้งนี้อยู่ใน [local_archive_audit.json](docs/local_archive_audit.json) ซึ่งไม่ใช่หลักฐานแหล่งดาวน์โหลดหรือการยอมรับโดย Kaggle
+
 ## รันการทดลองเดิมเมื่อต้องการในภายหลัง
 
 **ขั้นตอนต่อไปนี้เริ่มฝึกโมเดล** ไม่ได้รันระหว่างจัด repository นี้:
@@ -70,3 +81,5 @@ python tools/check_submission_replay.py
 พบโค้ดครบห้า Task และเก็บต้นฉบับไว้ แต่ **ยังยืนยันการสร้างผลทำนายตั้งแต่ข้อมูลดิบจนถึงคะแนน 0.82365 ไม่ได้** ทุกต้นฉบับไม่มี saved outputs; ยังขาด logs/OOF, environment ที่รันจริง, code ของ Task2 สองรอบที่สร้าง consensus snapshots และข้อมูล/receipt ที่เชื่อม baseline กับผลฝึกแต่ละ Task
 
 โค้ดเดิม Task1-4 อ่าน `train.csv` ไม่ได้อ่าน `val.csv`; PDF ระบุให้รวม Train+Val ยังไม่มีหลักฐานว่า `train.csv` เดิมรวมมาแล้ว จึงคงโค้ดเดิมและรายงานข้อจำกัด ไม่เพิ่มการทดลองใหม่แทนผลงานเดิม ดูรายการทั้งหมดใน [docs/AUDIT.md](docs/AUDIT.md)
+
+ตรวจ ZIP ที่พบในเครื่องแล้วไม่พบ validation CSV แยก และไม่มีภาพ/CSV Task4 (มีลิงก์ไปชุดภาพแยก) sample ใช้ตัวเลขใน Task4 และ ID order ตรงกับ replay แล้ว แต่ Task1/2/3/5 ใช้ `player_id` คนละ namespace กับ `ANS...` ใน sample จึงยังต้องมีหลักฐานการจับคู่ตามตำแหน่งและชุดข้อมูลที่ใช้ฝึกจริง ไม่เปลี่ยน predictions เพื่อให้ผ่านการตรวจ

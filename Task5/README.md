@@ -21,3 +21,5 @@ PDF หน้า 23 ระบุว่าให้เฉพาะ `test.csv` จ
 ใช้ Colab **NVIDIA L4** ทำตาม [README หลัก](../README.md) เปิด [task5.ipynb](task5.ipynb) ตั้งข้อมูลไร้ label/manual paths ก่อนรันตามลำดับ **Run all เริ่ม fit detectors/AE/GMM** ต้องมี sample สำหรับ helper คัด FULL cells **1,2,3,4,9** พร้อม `RUN_TASKS=[5]` และ guard ผลเป็น `/content/anti_production_l4/tasks1235/test_pred_task5.npy`, `oof_task5.npy`, `metrics_summary.json` ไม่มี measured F3 ในไฟล์ metrics เดิม
 
 ยังขาด logs และ provenance ที่เชื่อมกับ Task5 ใน baseline ที่ใช้ replay ดู [audit](../docs/AUDIT.md)
+
+ตรวจ local ZIP แล้ว Task5 มี `test.csv` เท่านั้นและ header ไม่มี target columns ที่ guard รู้จัก พบ 25,889 `player_id` ไม่ซ้ำแต่ไม่ใช่ sample IDs จึงยังต้องยืนยันการจับคู่ตามตำแหน่งของ assembly เดิม ดู [ผลตรวจ ZIP](../docs/local_archive_audit.json) ไม่มีการใช้ label หรือรัน detector/AE เพิ่มในการตรวจนี้

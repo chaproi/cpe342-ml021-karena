@@ -17,3 +17,5 @@ Segment features สร้างก่อน outer spending CV และ probabi
 ใช้ Colab **NVIDIA L4** และ dependencies/manual data ตาม [README หลัก](../README.md) เปิด [task3.ipynb](task3.ipynb) แล้วรันตามลำดับเมื่อตั้งข้อมูลแล้ว **Run all เริ่มฝึกโมเดล** Notebook คัด FULL cells **1,2,3,4,7** และเพิ่ม `RUN_TASKS=[3]`; ต้องมี `sample_submission.csv` ผลเป็น `/content/anti_production_l4/tasks1235/test_pred_task3.npy`, `oof_task3.npy`, `metrics_summary.json` ไม่เขียน CSV ครบห้า Task
 
 โมเดลเริ่มจากต้น; ไม่เพิ่มโมเดลหรือแก้ค่าคงที่เพื่ออ้างเป็นผลงานเดิม โค้ดอ่าน train เท่านั้น ไม่มีหลักฐาน Train+Val หรือ logs เชื่อมกับ final baseline ดู [audit](../docs/AUDIT.md)
+
+local ZIP มี train/test และไม่มี validation CSV แยก Task3 test มี 25,889 แถวที่ `player_id` ไม่ซ้ำแต่ไม่ใช่ sample IDs โค้ด assembly ใช้ตำแหน่ง จึงยังต้องยืนยัน mapping ไม่เรียง ID ใหม่หรือแก้ predictions จากการคาดเดา ดู [ผลตรวจ ZIP](../docs/local_archive_audit.json)

@@ -21,3 +21,7 @@ LightGBM, XGBoost (categorical), CatBoost และ tabular ResNet เริ่�
 **ยังขาดโค้ดฝึกจริงของสองรอบที่สร้าง snapshots** และ receipt ที่เชื่อมกับโมเดล จึงไม่อ้างว่า FULL Task2 ที่แยกนี้สร้างผล final consensus ได้เอง และยังตรวจที่มาว่าเป็นผลงานเฉพาะทีม/ไม่มี test-label usage ในขั้นตอนที่หายไปไม่ได้ ไม่มีการสร้าง training code ทดแทน
 
 โค้ดเดิมไม่อ่าน `val.csv`; การรวม Train+Val และหลักฐานอื่นยังต้องตรวจตาม [audit](../docs/AUDIT.md)
+
+ตรวจซ้ำแล้ว `SNAPSHOTS` ของต้นฉบับ consensus กับ replay ตรงกัน และรันโค้ด CSV-only ทั้งสองชุดด้วย baseline เดียวกันได้ output bytes/hash เดียวกัน ผลนี้ยืนยัน post-processing แต่ไม่เติมหลักฐานการฝึกสองรอบที่ขาด ไฟล์แนบชื่อ `(1)` มี bytes ตรงกับไฟล์ archive เดิมตาม [provenance](../docs/PROVENANCE.md)
+
+local ZIP มี train/test และไม่มี validation CSV แยก; Task2 test มี 25,889 แถว แต่ `player_id` คนละ namespace กับ sample และ assembly ใช้ตำแหน่ง จึงยังต้องยืนยัน mapping จากหลักฐานจริง ดู [ผลตรวจ ZIP](../docs/local_archive_audit.json)

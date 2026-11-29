@@ -4,7 +4,11 @@
 
 ## ข้อมูล
 
-FULL อ่าน Task4 `train.csv` (`id`, `file_name`, `label`) และ `test.csv` พร้อม image directories; loader รองรับรูปแบบ schema บางแบบตาม source และ bind IDs เข้ากับ sample จริง Lite อ่าน CSV และภาพจาก ZIP ของ TA โดยตรง ยังไม่ได้โหลดหรือยืนยัน schema ของชุดจริงในการจัด repo นี้ ไม่มีการใช้ test labels ฝึก
+FULL ต้องการ Task4 `train.csv` (`id`, `file_name`, `label`) และ `test.csv` (`id`, `file_name`) พร้อม image directories และ bind IDs เข้ากับ sample ส่วน Lite อ่าน CSV และภาพจาก ZIP ของ TA โดยตรง ยังไม่ได้ยืนยัน schema ของชุดภาพที่ใช้จริง ไม่มีการใช้ test labels ฝึกใน source ที่รับมา
+
+ตรวจ competition ZIP ในเครื่องพบเฉพาะ Task4 datacard และ README ที่ชี้ไป Google Drive ID เดียวกับ downloader ต้นฉบับ ไม่มี CSV/ภาพให้ตรวจ datacard เรียก target ว่า `class` แต่ FULL loader ต้องการ `label` จึงต้องขอ header/ZIP ภาพจริงก่อนตัดสินว่า schema ต่างกัน ไม่เปลี่ยนชื่อคอลัมน์จากการคาดเดา
+
+datacard ระบุรหัส 0-4 และ sample ใน ZIP มี numeric examples `0.0`, `1.0`, `2.0` (แถวอื่นว่าง) ซึ่งสอดคล้องกับรหัส 0-4 ใน CSV replay ลำดับ sample IDs ตรงกับ replay ทั้ง 25,889 แถว จึงคง output เดิม ไม่แปลงเป็นชื่อเกมตามภาพตัวอย่าง PDF การตรวจนี้ไม่ใช่ Kaggle evaluator และยังไม่มี download receipt รับรอง ZIP ดู [ผลตรวจ](../docs/local_archive_audit.json)
 
 ## สองการทดลองที่เก็บไว้
 

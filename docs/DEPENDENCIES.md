@@ -2,6 +2,8 @@
 
 `requirements.txt` มาจาก import, dynamic import และ CLI ที่เรียกในต้นฉบับ รวมถึง Python source ที่ฝังเป็น string ในเซลล์ ไม่ใช่ `pip freeze` ของเครื่องผู้ตรวจ
 
+ตรวจซ้ำแบบ static ครอบคลุม imports ใน Notebook ต้นฉบับทั้ง 4 ไฟล์, embedded library/runner/worker และ `REQUIRED_PACKAGES` ของ setup พบ third-party packages 16 ชื่อตรงกับรายการใน requirements ทั้งหมด ไม่มี dependency ที่ขาดจากกลุ่มนี้ การตรวจ coverage ไม่ใช่การทดสอบติดตั้งหรือ runtime compatibility และยังไม่เพิ่มเลขเวอร์ชันที่ไม่มีหลักฐาน
+
 | Package | หลักฐาน (cell index เริ่มที่ 0) |
 | --- | --- |
 | numpy, pandas | FULL cell 1; Lite worker cell 5 |

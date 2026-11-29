@@ -15,6 +15,8 @@
   ],
   "unique_ids": true,
   "task_value_domains_valid": true,
+  "archived_consensus_snapshots_match_replay": true,
+  "archived_consensus_csv_matches_replay_bytes": true,
   "task4_encoding": "numeric class IDs 0..4, as stored in the archived baseline",
   "official_sample_ids_and_encoding_checked": false,
   "changes_vs_baseline": {

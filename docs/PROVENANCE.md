@@ -11,6 +11,19 @@
 
 `docs/CPE342_Project_Instruction.pdf` เป็นสำเนา PDF 28 หน้าที่พบใน Downloads เช่นกัน SHA-256 ของทุกต้นฉบับอยู่ใน [source_manifest.json](source_manifest.json) การพบไฟล์บนเครื่องยังไม่ใช่หลักฐานยืนยันผู้เขียนหรือการมีส่วนร่วมของสมาชิกทุกคน ข้อความชื่อ “Anti” และคำอธิบายเดิมคงไว้ ไม่เปลี่ยนชื่อผู้เขียนหรือสร้างประวัติผลงานใหม่
 
+## ตรวจไฟล์แนบและฐาน PR ซ้ำ
+
+branch ของ PR #1 (`codex/ml021-submission-structure`, ฐานก่อนตรวจซ้ำ `3568cd3`) ยังมีไฟล์เดิมครบ 32 ไฟล์ จึงใช้เป็นฐานหลักตามคำขอ ไม่ cherry-pick scaffold ของ PR #2 ทับ source ต้นฉบับ Notebook ทั้ง 11 ไฟล์และ PDF คง bytes จากฐานนี้
+
+ตรวจไฟล์ที่ทีมแนบภายหลังใน Downloads แล้วพบว่าเป็นสำเนา byte-identical จึงไม่เพิ่มไฟล์ซ้ำ:
+
+| ไฟล์แนบ | ตรงกับ archive | SHA-256 |
+| --- | --- | --- |
+| `cpe342_last_try_task2_consensus (1).ipynb` | `sources/original/cpe342_last_try_task2_consensus.ipynb` | `1fecbd6a607efb6b9af9a109852e09532a863581ba38eadbd80226430264b802` |
+| `CPE342_Submission_0.82365 (1).ipynb` | `sources/original/CPE342_Submission_0.82365.ipynb` | `0fb24992a73a3703ab2fd3a4b4eeedd63ce14d055cd5e1398f623e48a44de29c` |
+
+ตรวจเพิ่มแล้ว `SNAPSHOTS` และผล CSV จาก consensus กับ replay ตรงกัน แต่ไฟล์สำเนาเหล่านี้ไม่ได้เพิ่ม training source/logs ของ Task2 สองรอบที่ยังขาด การตรวจข้อมูลภายใน ZIP ที่พบเก็บเฉพาะ metadata/hashes ใน [local_archive_audit.json](local_archive_audit.json) และไม่เปลี่ยน source manifest ของต้นฉบับ
+
 ## การแยกเซลล์
 
 ทุก index ด้านล่างเริ่มที่ **0** ตาม `cells[]` ของ JSON ไม่ใช่ execution count:
@@ -31,6 +44,8 @@ FULL cell 0 เป็นคำอธิบายรวมที่ไม่ใ�
 
 `tools/build_task_notebooks.py` ทำซ้ำการแยกจาก archive ได้โดยไม่ฝึกโมเดล `tools/validate_notebooks.py` เทียบเนื้อหา copied cells กับ archive และตรวจลำดับ dependencies พร้อม compile โค้ดฝังโดยไม่ execute
 
+builder กำหนด LF ชัดเจนสำหรับ derived JSON เพื่อให้ตรงกับ `.gitattributes` และทำซ้ำแบบ byte-identical หลัง checkout บน Windows ได้ แก้เฉพาะการเขียนไฟล์ของเครื่องมือ ไม่เปลี่ยน source cells หรือ bytes ของ original archive ที่ใช้ `-text`
+
 ## Data layout
 
 ไม่มี dataset หรือ checkpoint ใน Git ชื่อโฟลเดอร์ต่อไปนี้มาจาก `discover_paths` ใน FULL cell 3 (ชื่อจริงอาจต่างจากภาพตัวอย่างใน PDF):
@@ -49,6 +64,6 @@ FULL cell 0 เป็นคำอธิบายรวมที่ไม่ใ�
   test/<image files>
 ```
 
-Loader ค้น `sample_submission.csv` แบบ recursive และต้องเจอเพียงไฟล์เดียว Task4 รองรับภาพใน `data/train`, `data/test` หรือ `images/train`, `images/test` ด้วย Lite อ่าน ZIP โดยตรงและตั้ง `LOCAL_ZIP` ใน cell แรก ข้อมูลและ sample IDs จริงยังไม่ได้โหลดตรวจ โค้ดเดิมไม่มี `val.csv` reader จึงไม่เพิ่มการรวมข้อมูลเอง; ดูข้อจำกัดใน audit
+Loader ค้น `sample_submission.csv` แบบ recursive และต้องเจอเพียงไฟล์เดียว Task4 รองรับภาพใน `data/train`, `data/test` หรือ `images/train`, `images/test` ด้วย Lite อ่าน ZIP โดยตรงและตั้ง `LOCAL_ZIP` ใน cell แรก ตรวจ local competition ZIP แล้ว sample IDs ตรงกับ replay และไม่มี validation CSV แยก แต่ไม่มี Task4 CSV/ภาพใน ZIP นี้ โค้ดเดิมไม่มี `val.csv` reader จึงไม่เพิ่มการรวมข้อมูลเอง; ดูข้อจำกัดใน audit
 
-Tasks 1/2/3/5 บันทึก arrays ตามลำดับแถวของ task test และ assembly เดิมจับด้วยตำแหน่ง ไม่ใช่ join ID จึงยังต้องตรวจลำดับ test เทียบ sample จริงก่อนสร้าง submission ใหม่ Task4 มี ID binding ในโค้ดเดิม ส่วน replay ตรวจ ID ของข้อมูลฝังไว้แล้ว
+Tasks 1/2/3/5 บันทึก arrays ตามลำดับแถวของ task test และ assembly เดิมจับด้วยตำแหน่ง ไม่ใช่ join ID ตรวจ local test แล้ว IDs เป็น `player_id` คนละ namespace กับ sample `ANS...` แม้จำนวนแถวตรงกัน จึงยังต้องมีหลักฐาน positional mapping ก่อนรับรอง submission ใหม่ Task4 มี ID binding ในโค้ดเดิมแต่ยังขาด CSV ภาพให้ตรวจ ส่วน replay ตรวจ sample ID order ใน local ZIP แล้ว ไม่ reorder หรือแก้คำตอบเดิม

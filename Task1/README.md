@@ -17,3 +17,5 @@ LightGBM แบบปกติและ extra-trees, XGBoost, CatBoost และ
 Notebook คัด FULL cells **1,2,3,4,5** แบบไม่แก้ experimental code และเพิ่ม `RUN_TASKS=[1]` หลัง config ต้องมี `sample_submission.csv` เพื่อ shared assembly helper ผลอยู่ที่ `/content/anti_production_l4/tasks1235/test_pred_task1.npy`, `oof_task1.npy`, `metrics_summary.json` ไม่สร้าง submission ครบห้า Task ในไฟล์นี้
 
 ข้อจำกัด: โค้ดเดิมอ่าน train เท่านั้น ยังไม่ทราบว่ารวม Train+Val แล้วหรือไม่ ขาด data/run/OOF receipts ที่เชื่อมกับ final baseline ดู [audit](../docs/AUDIT.md) และ [cell provenance](../docs/PROVENANCE.md)
+
+ตรวจ local competition ZIP พบ train/test แต่ไม่มี validation CSV แยก Task1 test มี 25,889 `player_id` ไม่ซ้ำ แต่ ID ไม่ใช่ `ANS...` แบบ sample โค้ด assembly เดิมใช้ลำดับแถว จึงยังต้องยืนยัน positional mapping จากผู้จัด/ทีม จำนวนแถวตรงกันเพียงอย่างเดียวยังไม่พิสูจน์ mapping ดู [ผลตรวจ ZIP](../docs/local_archive_audit.json)

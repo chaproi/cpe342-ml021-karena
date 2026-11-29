@@ -56,7 +56,7 @@ def write_notebook(path, metadata, cells, source_name):
     }
     target = ROOT / path
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(nb, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    target.write_text(json.dumps(nb, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
@@ -120,7 +120,7 @@ def main():
                 "derived_notebooks": sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("Task*/*.ipynb"))
                                      + ["submission/reproduce_submission.ipynb"]}
     (ROOT / "docs" / "source_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Built 7 derived notebooks from {len(sources)} unchanged originals; no training.")
 
 

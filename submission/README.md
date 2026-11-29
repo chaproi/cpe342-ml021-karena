@@ -16,4 +16,14 @@ Notebook ใช้ standard library (`base64`, `zlib`, `csv`, `json`, `hashlib` 
 
 ข้อมูลบีบอัดที่เก็บใน Notebook เป็น predictions เดิมสำหรับ replay ไม่ใช่ training datasets หรือ test labels ไม่มีการนำ predictions กลับไป fit โมเดลในโค้ดที่รับมา แต่ยังตรวจขั้นตอนสร้าง snapshots ที่ขาดไม่ได้
 
-Task4 ใน CSV ที่ฝังไว้ใช้ **numeric class IDs 0-4** (ต้นฉบับ exporter รองรับทั้ง ID และชื่อเกม) ภาพตัวอย่างใน PDF ใช้ชื่อเกม ยังไม่ได้โหลด official sample CSV เพื่อตรวจ encoding และ ID order จึงคงรูปแบบเดิม ไม่แปลง class หรืออ้างว่าผ่าน evaluator จริงจากการตรวจ replay เพียงอย่างเดียว
+Task4 ใน CSV ที่ฝังไว้ใช้ **numeric class IDs 0-4** (ต้นฉบับ exporter รองรับทั้ง ID และชื่อเกม) ภาพตัวอย่างใน PDF ใช้ชื่อเกม ตรวจ local competition ZIP แล้ว sample มี numeric examples และ ID order ตรงกับ replay ทั้ง 25,889 แถว ขณะที่ datacard ระบุ mapping 0-4 จึงคงรูปแบบเดิม ไม่แปลง class การตรวจ local file ยังไม่รับรองแหล่งดาวน์โหลดหรือผล evaluator ของ Kaggle
+
+ตรวจเพิ่มกับข้อมูลที่มีอยู่แล้วโดยไม่เขียนทับไฟล์เดิม:
+
+```bash
+python tools/check_submission_replay.py --competition-zip "/path/to/player-intelligence-system-cpe-342-ml.zip" --reference-csv "/path/to/submission_last_try_task2_consensus.csv"
+```
+
+ตัวตรวจรันต้นฉบับ consensus อีกชุดด้วย baseline ที่ฝังไว้และ temporary paths ตรวจว่า snapshots ตรงกันและ output bytes เท่ากับ replay พร้อมตรวจ CSV สุดท้ายเดิมแบบ read-only ไม่มีการสร้างสูตร prediction ใหม่ ผลอยู่ใน [verification.json](../docs/verification.json) และ [local_archive_audit.json](../docs/local_archive_audit.json)
+
+การสร้าง submission จากผลฝึกใหม่ของแต่ละ Task ยังไม่รับรอง: Task1/2/3/5 ใช้ player IDs คนละ namespace กับ sample และ assembly คัดค่าตามลำดับแถว จำนวนแถวตรงกันไม่ได้พิสูจน์ mapping ส่วน Task4 ต้องใช้ CSV/ID binding จากชุดภาพจริงซึ่งยังไม่มีใน ZIP นี้ ไม่เปลี่ยนลำดับ predictions เดิมเพื่อให้ผ่านตรวจ

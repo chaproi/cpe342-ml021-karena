@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Retain original notebook bytes when the team uploads them in the next step.
+sources/original/*.ipynb -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.pdf binary

@@ -1,0 +1,3 @@
+# Repository scaffold only: dependencies are pending original notebook review.
+# Add only packages evidenced by the team's source imports/setup cells.
+# This file currently installs no packages and is not an experiment lockfile.

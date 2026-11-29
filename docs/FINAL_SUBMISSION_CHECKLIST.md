@@ -12,7 +12,7 @@
 | จัด source แยกโฟลเดอร์ Task1-Task5 (หน้า 6) | Passed | แต่ละโฟลเดอร์มี Notebook ฝึกจริงและ README; ตารางราย Task ด้านล่าง |
 | Technical Report (หน้า 5-6, 20%) | Incomplete | ยังไม่ได้ตรวจ report ฉบับส่งและการส่งจริง; tracked repository ไม่มี final technical report ไม่สรุปว่าทีมไม่มีรายงานที่ส่งนอก GitHub |
 | Report อธิบาย methodology ราย Task (EDA/preprocessing/model/results), insights/common mistakes, business impact, team roles/takeaways, conclusion/lessons/future improvements; ภาษาไทยหรืออังกฤษ (หน้า 6) | Incomplete | README/source ไม่ใช่หลักฐานว่ารายงานฉบับส่งมีหัวข้อครบ ต้องพิจารณารายงานแยก |
-| Kaggle: สมัคร/เข้าร่วม, ข้อมูลทีมใน Google Sheet, ชื่อทีมตรง Team ID, เชิญสมาชิก, ฝึกและส่ง predictions (หน้า 6; leaderboard 70% หน้า 5) | Incomplete | ทีมแจ้ง Public Score 0.82365 และมี historical replay; ยังไม่ได้ตรวจ account/team sheet/invitations หรือ submission receipt จึงไม่รับรอง checklist Kaggle ครบ |
+| Kaggle: สมัคร/เข้าร่วม, ข้อมูลทีมใน Google Sheet, ชื่อทีมตรง Team ID, เชิญสมาชิก, ฝึกและส่ง predictions (หน้า 6; leaderboard 70% หน้า 5) | Incomplete | ทีมแสดงภาพ Kaggle Submission Details ชื่อไฟล์ `submission_last_try_task2_consensus.csv` สถานะ Complete / Public Score 0.82365 และยืนยันโค้ดที่ใช้ แต่ภาพยังไม่ได้เก็บใน repository; ยังไม่ได้ตรวจ team sheet/invitations หรือจับคู่ submission bytes |
 | ส่ง Report และ Source ตามรายละเอียดประกาศ LEB2 ภายใน 30 พ.ย. (หน้า 5) | Incomplete | PDF แจ้งว่ารายละเอียดส่งจะประกาศบน LEB2; ยังไม่ได้ตรวจประกาศฉบับจริงหรือการกดส่ง ไม่มีเวลา cutoff ในหน้าที่ตรวจ |
 
 ### Source ที่มีครบราย Task
@@ -25,7 +25,7 @@
 | Task4 Game Title Detection | [FULL](../Task4/task4.ipynb), [Lite](../Task4/task4_lite.ipynb), [README](../Task4/README.md); source เพิ่ม cells 25/27/29/31/32 | Passed - source และเอกสาร; actual input/mapping ยัง Incomplete |
 | Task5 Anomaly Detection | [task5.ipynb](../Task5/task5.ipynb), [README](../Task5/README.md); source เพิ่ม cell 34 | Passed - source และเอกสาร |
 
-source เพิ่มคือ [CPE342_Training_Task1_5.ipynb](../sources/original/CPE342_Training_Task1_5.ipynb) เก็บ bytes และ outputs ตามที่ได้รับ พร้อม [SHA-256 manifest](source_manifest.json) ทุก index เริ่มที่ 0 ไม่มีการย้ายสูตรใหม่ทับ legacy Notebooks หรืออ้างว่าเป็นผู้สร้าง historical submission
+source เพิ่มคือ [CPE342_Training_Task1_5.ipynb](../sources/original/CPE342_Training_Task1_5.ipynb) เก็บ bytes และ outputs ตามที่ได้รับ พร้อม [SHA-256 manifest](source_manifest.json) ทุก index เริ่มที่ 0 ไม่ได้ย้ายสูตรใหม่ทับ legacy Notebooks; ทีมยืนยันว่า Notebook ใหม่นี้เป็นโค้ดที่ใช้สร้างคะแนนสูงสุด แต่ยังไม่ได้ตรวจการสร้าง historical CSV แบบ end-to-end
 
 ## 2. กติกาที่ต้องรักษา ไม่ใช่รายการ artifact ที่ต้องส่ง
 

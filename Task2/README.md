@@ -18,7 +18,7 @@ LightGBM, XGBoost (categorical), CatBoost และ tabular ResNet เริ่�
 
 [ต้นฉบับ consensus](../sources/original/cpe342_last_try_task2_consensus.ipynb) และ [submission replay](../submission/README.md) ใช้ผลทำนายสองรอบที่ฝังเป็น snapshots เพื่อเปลี่ยน Casual→Grinder 77 แถว และ Casual→Social 56 แถวตาม consensus นี่เป็น post-processing ของ predictions ไม่ใช่การฝึกใหม่หรือการนำ test predictions กลับไป fit โมเดล
 
-มี source ของ Task2 สองรอบใน Notebook ใหม่แล้ว แต่ **ยังขาดหลักฐานว่าเป็นรอบที่สร้าง historical snapshots เดิม** จึงไม่อ้างว่า FULL Task2 หรือ source ใหม่สร้าง final consensus เดิมได้เอง ยังต้องมี predictions/run receipts ที่เชื่อม source กับผลราย ID โดยไม่สร้าง training code ทดแทน
+สมาชิกทีมยืนยันว่า Notebook ใหม่เป็นโค้ดที่ใช้กับ Submission คะแนนสูงสุด และมี source ของ Task2 สองรอบแล้ว แต่ **ยังขาดหลักฐานเชิงไฟล์/รันที่เชื่อม saved outputs กับ historical snapshots เดิม** จึงไม่อ้างว่า FULL Task2 หรือ source ใหม่สร้าง final consensus เดิมได้เอง ยังต้องมี predictions/run receipts ที่เชื่อม source กับผลราย ID โดยไม่สร้าง training code ทดแทน
 
 โค้ดเดิมไม่อ่าน `val.csv`; การรวม Train+Val และหลักฐานอื่นยังต้องตรวจตาม [audit](../docs/AUDIT.md)
 

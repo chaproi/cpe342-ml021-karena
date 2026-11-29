@@ -18,6 +18,8 @@
 
 ผลตรวจปัจจุบัน **12 Notebook, 78 code cells, 16 embedded programs, 41 copied cells** ผ่าน schema/syntax/hash; original archive ใหม่ยอมรับ saved outputs ตาม SHA-256/manifest ไม่ล้างหรือสร้าง outputs เพิ่ม มี [CI workflow](../.github/workflows/source-integrity.yml) ตาม [CI.md](CI.md) ตรวจแบบไม่ฝึกและดู run จริงบน PR ไม่ถือว่า workflow file เพียงอย่างเดียวเป็น successful run
 
+ทีมยืนยันว่า artifacts จาก Colab ยังไม่ได้รับมาแยกต่างหาก พาธ `/content/...` ที่บันทึกไว้จึงไม่ใช่ไฟล์ที่อ้างว่าอ่านได้ใน workspace นี้ ไม่สร้าง predictions/training receipts ทดแทน รายการไฟล์เดิมที่ต้องขอและเหตุผลอยู่ท้าย [training notebook review](TRAINING_NOTEBOOK_REVIEW.md#ไฟล์ที่จำเป็นต้องขอจากเพื่อนเพื่อปิดข้อค้าง)
+
 Base ของ PR คือ `main` ที่ต้องการ merge หลัง reviewer ตรวจผ่านและได้รับอนุญาตในขั้นถัดไป การตั้ง base ไม่ได้อนุญาต merge ทันที **ไม่มี merge หรือ auto-merge ในงานนี้** Reviewer 5 ข้ออ้างอิง review จริงและแยกสถานะใน [ตารางท้าย review](TRAINING_NOTEBOOK_REVIEW.md#ข้อทักท้วง-reviewer-5-ข้อ) ข้อ 1 แก้ความกำกวม, ข้อ 2/3 ยังปิดได้บางส่วน, ข้อ 4 เพิ่ม reproducible CI, ข้อ 5 คง qualification ของคะแนน
 
 ส่วนด้านล่างบันทึกฐาน legacy และผลตรวจที่ยังเกี่ยวข้องกับ historical submission คำว่าไม่มี outputs/training source ในฐานเก่าหมายถึงไฟล์เดิมก่อนรับ Notebook เพิ่ม ไม่ได้รวม training experiment ใหม่

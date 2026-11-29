@@ -37,6 +37,8 @@ cell 14/16 นิยาม pipelines; cell 18 เรียกทั้งสอ�
 
 ส่วนต่างจำนวนรวมคือ -9 (-4 Grinder, -5 Social) **ไม่ใช่หลักฐานว่าผลใหม่ต่างจากเดิมเพียง 9 ID** เพราะ baseline ต่างกันและไม่มี arrays ใหม่ให้เทียบ ต้องมี `task2_consensus_audit.csv`, round predictions, ordered IDs, baseline และ run/data/environment hashes จากรันเดียวกันเพื่อคำนวณ intersections และผลรายแถว
 
+ทีมยืนยันว่าได้รับเฉพาะ Notebook ยังไม่มี artifacts จาก Colab แยกต่างหาก พาธ `/content/cpe342_training_bcp56bf8/submission.csv` และ `/content/anti_lite_l4/twofold_x8m_sihz/task4_only.csv` ใน outputs เป็นพาธของ runtime เดิม ไม่อ้างว่าเข้าถึงได้จาก workspace นี้ และไม่สร้าง predictions/receipts ใหม่แทนไฟล์ที่ขาด
+
 cell 18 มี historical replay guard ที่ตรวจ baseline hash, IDs, จำนวนเปลี่ยน 77/56 และ final CSV hash ก่อนเขียนชื่อ historical verified แต่ config cell 4 ตั้ง `HISTORICAL_BASE_CSV=""` และไม่มี saved output ยืนยันว่าผ่าน guard นี้ การมี guard ไม่ใช่หลักฐานว่าผ่านแล้ว จึงยังกล่าวไม่ได้ว่าโค้ดรอบใหม่เป็นต้นทางของ snapshots เดิมหรือคะแนน 0.82365
 
 ## Train+Val, image schema และ alignment
@@ -66,3 +68,16 @@ Task3 structural selection และ Task4 pooled holdout model/blend selection 
 | 5 คะแนน 0.82365 | คง qualification ตามที่ reviewer ขอ | ยังต้องการ Kaggle receipt เพื่อยืนยันคะแนน/ไฟล์; ไม่อ้างว่า Notebook ใหม่ได้คะแนนนี้ |
 
 ดูภาพรวมสถานะใน [AUDIT.md](AUDIT.md) และวิธีตรวจแบบไม่ฝึกใน [CI.md](CI.md)
+
+## ไฟล์ที่จำเป็นต้องขอจากเพื่อนเพื่อปิดข้อค้าง
+
+ขอไฟล์เดิมจากรันที่บันทึกไว้ หากยังมีอยู่ โดยไม่ต้องฝึกซ้ำหรือสร้าง receipt ย้อนหลัง:
+
+| ไฟล์เดิม | เหตุผล |
+| --- | --- |
+| `task2_consensus_audit.csv` ใน OUTPUT_DIR ของรอบใหม่ | มี `id,anti_lite,round1,round2,consensus` จึงเป็นไฟล์หลักสำหรับเทียบ snapshots/เปลี่ยน 124 vs 133 ราย ID; หากครบไม่ต้องขอ round arrays ซ้ำ |
+| `/content/cpe342_training_bcp56bf8/submission.csv` | ตรวจ bytes/hash และผลทุก Task ของรอบใหม่ โดยเก็บแยกจาก historical CSV |
+| `/content/anti_lite_l4/twofold_x8m_sihz/task4_only.csv` พร้อม `train.csv`/`test.csv` ของ ZIP ภาพที่ใช้รัน | ตรวจ actual header/schema, image filename-to-ID และลำดับ/ชุด ID เทียบ sample โดยไม่ต้องส่งไฟล์ภาพทั้งหมด |
+| `download_receipt.json` ของ competition ZIP ที่ใช้ และ Notebook/script เตรียมข้อมูลเดิม (ใช้ชื่อจริงของทีม) | เชื่อม data hash กับรัน และตรวจว่ามี Train+Val merge หรือ mapping rule อยู่จริงหรือไม่; receipt อย่างเดียวไม่พิสูจน์ merge |
+
+`metrics_summary.json`/environment export เดิมช่วยตรวจบริบทการรันได้ถ้ามี แต่ไม่แทน audit CSV, mapping หรือ Kaggle submission receipt หาก artifacts สูญหาย ให้คงข้อจำกัดตามจริง ไม่สร้างหลักฐานแทน

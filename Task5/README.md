@@ -23,3 +23,7 @@ PDF หน้า 23 ระบุว่าให้เฉพาะ `test.csv` จ
 ยังขาด logs และ provenance ที่เชื่อมกับ Task5 ใน baseline ที่ใช้ replay ดู [audit](../docs/AUDIT.md)
 
 ตรวจ local ZIP แล้ว Task5 มี `test.csv` เท่านั้นและ header ไม่มี target columns ที่ guard รู้จัก พบ 25,889 `player_id` ไม่ซ้ำแต่ไม่ใช่ sample IDs จึงยังต้องยืนยันการจับคู่ตามตำแหน่งของ assembly เดิม ดู [ผลตรวจ ZIP](../docs/local_archive_audit.json) ไม่มีการใช้ label หรือรัน detector/AE เพิ่มในการตรวจนี้
+
+## Additional training source
+
+[Notebook ใหม่](../sources/original/CPE342_Training_Task1_5.ipynb) cell 34 เก็บ detector/AE/GMM เดิมเป็นหลักและมี saved output flagged count แต่ไม่มี measured F3 หรือ historical run receipt ยัง drop เพียง `player_id` โดยไม่มี guard เพิ่มแบบ `task5.ipynb` ที่แยกเดิม จึงต้องใช้ข้อมูลไร้ labels เท่านั้น ไม่รัน detector ซ้ำและไม่ย้ายผลใหม่ทับผลเดิม ดู [review](../docs/TRAINING_NOTEBOOK_REVIEW.md)

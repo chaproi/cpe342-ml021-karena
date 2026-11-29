@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "scope": "Static source comparison and parsing of supplied saved outputs; no cell execution/training",
+  "source": "sources/original/CPE342_Training_Task1_5.ipynb",
+  "source_sha256": "5c38df21663d7dd0e229525788ac9cbe6345bb6f99004e13e3274dd0d6ec6074",
+  "source_bytes": 251881,
+  "cell_count": 37,
+  "code_cells": 18,
+  "saved_output_count": 15,
+  "recorded_execution_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "recorded_outputs_independently_recomputed": false,
+  "source_comparisons": [
+    {
+      "old_full_cell": 1,
+      "new_cell": 2,
+      "old_source_sha256": "2e7d4a9effc9c0962513bc7c8fce463bddec8146c89e900d4cb103d8ac5b1dc1",
+      "new_source_sha256": "bdc8022dd6a518bfec2479e675ec8ead3f4f3d1156f6a23220e7c0649aca669e",
+      "source_identical": false,
+      "unified_diff_line_count": 8
+    },
+    {
+      "old_full_cell": 2,
+      "new_cell": 4,
+      "old_source_sha256": "9bcf95c1e03f6650e37bd2ee0c599cc7367f1de2b624b85e0c4c52dbc98d111a",
+      "new_source_sha256": "4753555ff2124ebae9f9230e52ee6c264b6bb5da8872d51a9a491374fce144c9",
+      "source_identical": false,
+      "unified_diff_line_count": 48
+    },
+    {
+      "old_full_cell": 3,
+      "new_cell": 6,
+      "old_source_sha256": "1bba81c00a3d840de60b724067eb7111f95174f8ec52f994cb9ad1889a596b9f",
+      "new_source_sha256": "a8e6195816c7444030b119a8bdb5ec82f5a1612ed9f17ff4d858ff902c2a366a",
+      "source_identical": false,
+      "unified_diff_line_count": 34
+    },
+    {
+      "old_full_cell": 4,
+      "new_cell": 8,
+      "old_source_sha256": "1d61e84d929b9c59b93794259911264c2bed7560628ff52551cdda44548c593b",
+      "new_source_sha256": "80741547a717db9a736dea118bbe1c453650b9ad7fca79d90b811a43816d67f6",
+      "source_identical": false,
+      "unified_diff_line_count": 27
+    },
+    {
+      "old_full_cell": 5,
+      "new_cell": 10,
+      "old_source_sha256": "516bd2da7ae2d96a6f11043035c271a2f36267a014b0d6e3a473bad3ff4e8ea1",
+      "new_source_sha256": "d23e66ca698379ecc7d1b3e525d09ea0511afb2a34065e6e680d37a57f159822",
+      "source_identical": false,
+      "unified_diff_line_count": 123
+    },
+    {
+      "old_full_cell": 6,
+      "new_cell": 12,
+      "old_source_sha256": "6d75d82bcdd9f9f3c2c34b6e5f5873fcdfdbc67fa2dd468c916a7379e08b8331",
+      "new_source_sha256": "5aa16656a2ad4d99fc6abc5399a622a572af5c5f71f26de573cbc120ca338aea",
+      "source_identical": false,
+      "unified_diff_line_count": 13
+    },
+    {
+      "old_full_cell": 7,
+      "new_cell": 21,
+      "old_source_sha256": "8ccdab4dc862b7272edf97fd36cec114ec09f5d3eb75ce5cbeb8cba80528d745",
+      "new_source_sha256": "a3584c25dfe0d8b48d82b822fd71bc2041f3f369c4c543776088d2cb4b13ed74",
+      "source_identical": false,
+      "unified_diff_line_count": 11
+    },
+    {
+      "old_full_cell": 9,
+      "new_cell": 34,
+      "old_source_sha256": "8b70548224b51f076cd62a3e4922541fc95d78731190713e536f4dee185721e8",
+      "new_source_sha256": "5fc636c8ee3526b69a85d662cf253fa08de9d88980d479997c3a7b8e9a4b96f8",
+      "source_identical": false,
+      "unified_diff_line_count": 10
+    },
+    {
+      "old_full_cell": 10,
+      "new_cell": 36,
+      "old_source_sha256": "dbec142a2caa61fdd7bf38f70fab62047bd93b2da2f4f7b6c4be72518d9f9af0",
+      "new_source_sha256": "b961bd98cc25c4eb4b466a5bd3d6fa16e380153d4159c5b0777110d83103f3ba",
+      "source_identical": false,
+      "unified_diff_line_count": 111
+    }
+  ],
+  "task2_rounds": [
+    {
+      "round": 1,
+      "definition_cell": 14,
+      "function": "task2_round1_pipeline",
+      "returned_expression": "(q[k], result)",
+      "recorded_reference": "lgb",
+      "recorded_challenger": "blend75lgb",
+      "recorded_promote": false,
+      "recorded_dev_rows": 83200,
+      "recorded_lockbox_rows": 20800,
+      "recorded_gate_source": "offline comparison to local LGB, not historical Kaggle model",
+      "return_is_conditioned_on_promote": false
+    },
+    {
+      "round": 2,
+      "definition_cell": 16,
+      "function": "task2_round2_pipeline",
+      "returned_expression": "(q[k], result)",
+      "recorded_reference": "plain",
+      "recorded_challenger": "offset_0.040",
+      "recorded_promote": false,
+      "recorded_dev_rows": 83200,
+      "recorded_lockbox_rows": 20800,
+      "recorded_gate_source": "offline comparison to local LGB, not historical Kaggle model",
+      "return_is_conditioned_on_promote": false
+    }
+  ],
+  "task2_comparison": {
+    "new_recorded_changes": {
+      "1": 73,
+      "2": 51
+    },
+    "new_recorded_total": 124,
+    "new_baseline": "test_pred_task2_anti_lite.npy from this notebook cell 12, not the historical CSV",
+    "historical_verified_changes": {
+      "1": 77,
+      "2": 56
+    },
+    "historical_verified_total": 133,
+    "historical_baseline_sha256": "e5727339c895f596c57d2445dd7579049645f63120588783a23c60b18fe5177c",
+    "count_delta_new_minus_historical": {
+      "1": -4,
+      "2": -5
+    },
+    "row_level_difference_count": null,
+    "new_round_prediction_arrays_or_audit_csv_supplied": false,
+    "historical_snapshot_origin_verified": false,
+    "configured_historical_base_csv": "",
+    "historical_replay_success_evidence": false,
+    "player_id_order_guard_sha256": "1b89cac49cd5c1e5be49e1729472a2eaec9976940492d3fc18c542103b9118da",
+    "guard_matches_recorded_local_archive_order": true,
+    "player_id_to_sample_id_semantic_mapping_verified": false
+  },
+  "task4": {
+    "worker_cell": 29,
+    "sample_id_binding_cell": 32,
+    "coded_schema": {
+      "train": [
+        "id",
+        "file_name",
+        "label"
+      ],
+      "test": [
+        "id",
+        "file_name"
+      ]
+    },
+    "coded_image_members": [
+      "train/<file_name>",
+      "test/<file_name>"
+    ],
+    "recorded_both_models_both_folds_complete": true,
+    "recorded_folds": [
+      0,
+      1
+    ],
+    "sample_id_binding_assertion_in_source": true,
+    "image_zip_headers_hashes_and_mapping_receipt_supplied": false,
+    "binding_independently_executed": false
+  },
+  "train_val": {
+    "separate_validation_csv_reader_found": false,
+    "merge_of_provided_train_and_val_proven": false,
+    "internal_cv_and_lockbox_are_not_evidence_of_provided_val_merge": true
+  },
+  "limitations": [
+    "Saved outputs are supplied evidence, not an independently rerun experiment.",
+    "Different baselines and aggregate counts cannot identify which IDs differ.",
+    "Task2 returns the challenger even when its recorded promote flag is false; source is preserved.",
+    "Task1 Macro-F2 threshold and Task3 structural model differ from legacy source.",
+    "Task4 uses both models on folds 0 and 1, unlike legacy FULL and one-fold Lite.",
+    "Task5 original feature builder drops player_id only; use unlabeled input and the separated legacy guard."
+  ],
+  "historical_submission_sha256": "a11628fb239fcc32101f4d27be6fb5eb20c8a7dc8a4440c69258b9d12017c702",
+  "new_notebook_proven_to_produce_public_score_0_82365": false
+}

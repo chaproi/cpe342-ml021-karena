@@ -422,6 +422,7 @@
       "sha256": "ebbd887109474a8bc060734f21211ca316d4dcf85ef577c0aca26d91644090b1",
       "rows": 25889,
       "unique_ids": true,
+      "newline_joined_player_id_sha256": "757cc75b90d1fe9e3e41674df7bf2dbb5db97fbf25430593424d79cd4a4ec99b",
       "player_ids_equal_sample_ids_in_order": false,
       "positional_alignment_verified": false
     },
@@ -430,6 +431,7 @@
       "sha256": "224345827c690d4383fa1c81d4a7baecfb22735ed80189b1d90504dfcfa9b703",
       "rows": 25889,
       "unique_ids": true,
+      "newline_joined_player_id_sha256": "1b89cac49cd5c1e5be49e1729472a2eaec9976940492d3fc18c542103b9118da",
       "player_ids_equal_sample_ids_in_order": false,
       "positional_alignment_verified": false
     },
@@ -438,6 +440,7 @@
       "sha256": "12c8ae5c09353b9c644d858f2cc6115a606336a6b3e0fac7a55e5f903300caef",
       "rows": 25889,
       "unique_ids": true,
+      "newline_joined_player_id_sha256": "d17c40ff27478d311ea47c86deaa529001a748fce96ca258d785452372639008",
       "player_ids_equal_sample_ids_in_order": false,
       "positional_alignment_verified": false
     },
@@ -446,6 +449,7 @@
       "sha256": "0b9d42b8129e09825f73222fcbf5f93967e98242f5ec107bb2cb9d83ccf4e148",
       "rows": 25889,
       "unique_ids": true,
+      "newline_joined_player_id_sha256": "366495677590a62c1b75e73c6a7eb53ab1b49e61b6f376c0091b4f482fa7e604",
       "player_ids_equal_sample_ids_in_order": false,
       "positional_alignment_verified": false
     }

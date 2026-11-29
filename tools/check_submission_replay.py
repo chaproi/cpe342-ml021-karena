@@ -75,6 +75,7 @@ def check_local_archive(path, output_rows):
             require(len(ids) == len(set(ids)) == len(sample_ids), f"Task{task} row/ID integrity failed")
             test_checks[f"task{task}"] = {
                 "member": name, "sha256": test_bytes_sha, "rows": len(ids), "unique_ids": True,
+                "newline_joined_player_id_sha256": hashlib.sha256("\n".join(ids).encode("utf-8")).hexdigest(),
                 "player_ids_equal_sample_ids_in_order": ids == sample_ids,
                 "positional_alignment_verified": False,
             }

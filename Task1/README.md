@@ -19,3 +19,7 @@ Notebook คัด FULL cells **1,2,3,4,5** แบบไม่แก้ experime
 ข้อจำกัด: โค้ดเดิมอ่าน train เท่านั้น ยังไม่ทราบว่ารวม Train+Val แล้วหรือไม่ ขาด data/run/OOF receipts ที่เชื่อมกับ final baseline ดู [audit](../docs/AUDIT.md) และ [cell provenance](../docs/PROVENANCE.md)
 
 ตรวจ local competition ZIP พบ train/test แต่ไม่มี validation CSV แยก Task1 test มี 25,889 `player_id` ไม่ซ้ำ แต่ ID ไม่ใช่ `ANS...` แบบ sample โค้ด assembly เดิมใช้ลำดับแถว จึงยังต้องยืนยัน positional mapping จากผู้จัด/ทีม จำนวนแถวตรงกันเพียงอย่างเดียวยังไม่พิสูจน์ mapping ดู [ผลตรวจ ZIP](../docs/local_archive_audit.json)
+
+## Additional training source
+
+[CPE342_Training_Task1_5.ipynb](../sources/original/CPE342_Training_Task1_5.ipynb) cell 10 เพิ่มการทดลอง Macro-F2 threshold และมี saved output เลือก `macro` ต่างจาก legacy positive-class F2 ของ `task1.ipynb` จึงเก็บเป็นการทดลองอีกชุด ไม่แทนโค้ด/ผลเดิม ต้องแยก metric fields และตรวจข้อกำหนด averaging ก่อนอ้างคะแนน ดู [review](../docs/TRAINING_NOTEBOOK_REVIEW.md) ยังไม่ยืนยัน Train+Val, positional mapping หรือการสร้างคะแนน 0.82365

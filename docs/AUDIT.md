@@ -2,6 +2,26 @@
 
 ตรวจตามไฟล์ต้นฉบับที่พบและ PDF วันที่ 29 พฤศจิกายน 2026 ไม่มีการฝึกโมเดลใหม่ การจัดโครงสร้างนี้ยังไม่ใช่คำรับรองว่าการทดลองเดิมผ่านกติกาทุกข้อ
 
+## ตรวจเพิ่มเติมหลังรับ training notebook
+
+นำเข้า `sources/original/CPE342_Training_Task1_5.ipynb` แบบ byte-for-byte SHA-256 `5c38df21663d7dd0e229525788ac9cbe6345bb6f99004e13e3274dd0d6ec6074` มี 37 cells / 18 code cells / 15 saved output blocks คง Notebook เดิมทั้ง 11 และ PDF ไว้ทั้งหมด ไม่ลบ/เขียนทับ source หรือผลทำนายเดิม อ่าน [ผลเปรียบเทียบ](TRAINING_NOTEBOOK_REVIEW.md) และ [machine-readable audit](training_notebook_audit.json) โดยไม่ได้ execute training cells
+
+| ข้อสรุปล่าสุด | สิ่งที่ยืนยันได้ | ข้อจำกัด |
+| --- | --- | --- |
+| Task2 สองรอบ | มี source cells 14/16 และ supplied logs cell 18 แล้ว | ยังไม่พิสูจน์ว่าเป็นต้นทาง historical snapshots; ต้องมี arrays/audit CSV และ run receipts |
+| Consensus ใหม่/เดิม | ใหม่บันทึก 73+51=124 เทียบ baseline ที่ฝึกใหม่; เดิม replay ตรวจได้ 77+56=133 | ส่วนต่างจำนวน 9 ไม่ใช่ row-level diff 9 ID; baseline ต่างกันและไม่มีผลรายแถวใหม่ |
+| Task2 promotion | ทั้งสองรอบ return `q[k]` แม้ log `promote:false` | source ไม่ได้บังคับ fallback reference เมื่อ gate ไม่ผ่าน; เก็บไว้และไม่แก้ logic ที่เปลี่ยนผลทดลอง |
+| Train+Val | ไม่มี separate val CSV reader; internal CV/lockbox มาจาก train | ยังต้องมี dataset merge/source receipt หรือคำชี้แจงผู้จัด |
+| Task4 | worker schema ชัดและมี logs two folds; cell 32 มี ID set check / `.loc[sample_ids]` | ยังไม่มี actual image CSV/header/hash/mapping artifacts; code+saved output ไม่แทน independent binding check |
+| Task2 order / tasks อื่น | guard hash ของ Task2 ตรง local test order | ยังไม่พิสูจน์ mapping player IDs → ANS; Task1/3/5 ไม่มี fingerprint แบบเดียวกัน |
+| CSV เดิม / คะแนน | replay hash เดิมคงอยู่; 0.82365 ยังเป็นข้อมูลทีมแจ้ง | ไม่อ้างว่า Notebook ใหม่สร้าง CSV/คะแนนนั้น ไม่มี Kaggle receipt ใหม่ |
+
+ผลตรวจปัจจุบัน **12 Notebook, 78 code cells, 16 embedded programs, 41 copied cells** ผ่าน schema/syntax/hash; original archive ใหม่ยอมรับ saved outputs ตาม SHA-256/manifest ไม่ล้างหรือสร้าง outputs เพิ่ม มี [CI workflow](../.github/workflows/source-integrity.yml) ตาม [CI.md](CI.md) ตรวจแบบไม่ฝึกและดู run จริงบน PR ไม่ถือว่า workflow file เพียงอย่างเดียวเป็น successful run
+
+Base ของ PR คือ `main` ที่ต้องการ merge หลัง reviewer ตรวจผ่านและได้รับอนุญาตในขั้นถัดไป การตั้ง base ไม่ได้อนุญาต merge ทันที **ไม่มี merge หรือ auto-merge ในงานนี้** Reviewer 5 ข้ออ้างอิง review จริงและแยกสถานะใน [ตารางท้าย review](TRAINING_NOTEBOOK_REVIEW.md#ข้อทักท้วง-reviewer-5-ข้อ) ข้อ 1 แก้ความกำกวม, ข้อ 2/3 ยังปิดได้บางส่วน, ข้อ 4 เพิ่ม reproducible CI, ข้อ 5 คง qualification ของคะแนน
+
+ส่วนด้านล่างบันทึกฐาน legacy และผลตรวจที่ยังเกี่ยวข้องกับ historical submission คำว่าไม่มี outputs/training source ในฐานเก่าหมายถึงไฟล์เดิมก่อนรับ Notebook เพิ่ม ไม่ได้รวม training experiment ใหม่
+
 ## สถานะตรวจซ้ำสำหรับส่ง 30 พฤศจิกายน 2026
 
 ใช้ branch `codex/ml021-submission-structure` / PR #1 เป็นฐานหลักตามคำขอทีม เก็บโค้ดจาก PR #1 ไม่เริ่มจาก scaffold ของ PR #2 การตรวจครั้งนี้แก้เอกสารที่ล้าสมัยตามหลักฐานใหม่และเพิ่ม CSV-only checks โดย **ไม่แก้ Notebook, PDF ต้นฉบับ, โมเดล, snapshots, baseline, ผลทำนาย หรือคะแนนที่ทีมแจ้ง**
@@ -9,9 +29,9 @@
 | ประเด็น | สถานะ | หลักฐาน / ส่วนที่ยังขาด |
 | --- | --- | --- |
 | ไฟล์บน branch PR #1 | ผ่าน | GitHub PR file list และ remote tree ก่อนแก้ยังครบ 32 ไฟล์; ต้นฉบับ 4 Notebook, ราย Task, Lite, replay และ PDF ยังอยู่ |
-| Notebook / provenance / PDF | ผ่านเฉพาะการตรวจไฟล์ | 11 Notebook ผ่าน schema/syntax/cell mapping และ source hashes; PDF 28 หน้า hash เดิม; ไม่รัน training cells |
+| Notebook / provenance / PDF | ผ่านเฉพาะการตรวจไฟล์ | legacy 11 Notebook ผ่าน schema/syntax/cell mapping และ source hashes; PDF 28 หน้า hash เดิม; source ใหม่ตรวจเพิ่มตามส่วนบน |
 | Dependencies | ผ่าน coverage | static scan รวม embedded code/startup declarations พบ packages 16 ชื่อ ครบใน requirements; compatibility/GPU environment เดิมยังไม่ยืนยัน |
-| Task2 consensus | ผ่าน replay; รอ training source | snapshots สองไฟล์ตรงกัน และ implementation CSV-only ทั้งสองรันได้ output bytes เดียวกัน; ยังขาดโค้ดฝึกสองรอบ |
+| Task2 consensus | ผ่าน historical replay; รอ provenance | snapshots สองไฟล์เดิมตรงกัน และ CSV-only implementations ได้ bytes เดียวกัน; มี training source ใหม่แล้วแต่ยังผูกกับ snapshots ไม่ได้ |
 | Train+Val | ตรวจได้บางส่วน | local ZIP ไม่มี validation CSV แยก; ยังไม่พิสูจน์ว่า train รวม val มาแล้วหรือมีข้อมูลแยกในอีกชุด |
 | Task4 output encoding | ผ่านกับ local sample/datacard | numeric examples ใน sample และ mapping 0-4 ใน datacard รองรับ CSV เดิม; ไม่แปลง predictions เป็นชื่อเกม |
 | Task4 input/image schema | รอหลักฐาน | ZIP ไม่มี CSV/ภาพ; datacard เรียก target `class`, FULL reader ต้องการ `label` และ `file_name`; ต้องเห็น CSV ที่รันจริงก่อนแก้ |
@@ -28,7 +48,7 @@
 - Remote เริ่มต้นมีเพียง README/.gitignore ที่ `4d1cf6a` นำเข้า Notebook จริง 4 ไฟล์จาก Downloads และ PDF 28 หน้า โดยคงต้นฉบับ byte-for-byte พร้อม SHA-256
 - โค้ด FULL มีโมเดลครบห้า Task แยกด้วย cell mapping ใน [PROVENANCE.md](PROVENANCE.md) ไม่เขียน training pipeline ใหม่แทนต้นฉบับ
 - Notebook ทุกไฟล์อ่านผ่าน `nbformat`, ผ่าน schema validation และ compile code cells รวมถึง nested Python source ที่ฝังเป็น string ได้ รายละเอียดคำสั่งด้านล่าง
-- ต้นฉบับทั้งหมดมี `execution_count=null` และไม่มี saved outputs ไม่ใช้ข้อความ print, comment หรือชื่อไฟล์เป็นหลักฐานว่าฝึกสำเร็จหรือได้คะแนนนั้นจริง
+- ต้นฉบับ legacy 4 ไฟล์มี `execution_count=null` และไม่มี saved outputs ส่วนไฟล์ training ใหม่มี outputs ตามที่ส่งมา ไม่ใช้ข้อความ print, comment หรือชื่อไฟล์แทนการรับรองการฝึก/คะแนนโดยอิสระ
 - CSV replay ใช้ standard library และข้อมูลฝังเดิม ตรวจ 25,889 แถว, header `id,task1,task2,task3,task4,task5`, ID ไม่ซ้ำ, ค่าแต่ละ Task ถูกชนิด/ช่วง และเปลี่ยนเฉพาะ Task2 จำนวน 133 แถว (0→1 จำนวน 77; 0→2 จำนวน 56) โดยไม่ฝึกหรืออัปโหลดอะไร
 - CSV ที่ replay ได้มี SHA-256 `a11628fb239fcc32101f4d27be6fb5eb20c8a7dc8a4440c69258b9d12017c702` ตรงกับ `submission_last_try_task2_consensus.csv` ที่พบใน Downloads; เก็บเฉพาะผลตรวจและ hash ไม่ commit CSV
 - Task4 ใน CSV เดิมใช้ numeric classes 0-4 ขณะที่ภาพตัวอย่าง PDF หน้า 24 ใช้ชื่อเกม ตรวจ sample ใน local ZIP แล้วพบ numeric examples `0.0` (2 แถว), `1.0` (1), `2.0` (1) และว่าง 25,885 แถว; datacard ระบุรหัส 0-4; sample ID order ตรง replay จึงคงคำตอบเดิม การตรวจนี้ยังไม่ใช่ evaluator ของผู้จัดหรือหลักฐานที่มาของ ZIP
@@ -69,7 +89,7 @@ Task5 ใช้ GMM probabilities และเกณฑ์ expected-F3 เพื
 
 ## สิ่งที่ยังขาด
 
-1. Notebook/script ฝึก Task2 สองรอบที่สร้าง `SNAPSHOTS` (ข้อความต้นฉบับบอก LightGBM+CatBoost และอีกรอบ LightGBM class weights/prior offsets แต่มีเฉพาะ predictions) FULL Task2 มีอยู่แต่ยังเชื่อมว่าเป็นสองรอบนั้นไม่ได้
+1. หลักฐานเชื่อม source Task2 สองรอบกับ historical `SNAPSHOTS`: มี source/logs ใหม่แล้ว แต่ต้องมี new `task2_consensus_audit.csv`, round1/round2 predictions พร้อม ordered IDs/baseline/run/environment fingerprints เพื่อเทียบกับ snapshots เดิม ต้องยืนยัน promotion behavior ด้วย ไม่ใช้จำนวน 124/133 แทน row-level comparison
 2. Logs, OOF arrays, metrics JSON, checkpoint receipts และข้อมูลเชื่อม baseline SHA-256 `e5727339c895f596c57d2445dd7579049645f63120588783a23c60b18fe5177c` กับการฝึก Task1/3/4/5 ที่ใช้จริง ไม่มีหลักฐานพอจะระบุว่า FULL หรือ Lite เป็นผู้สร้าง Task4 baseline แน่นอน
 3. Environment export/lockfile และ runtime versions จริง รวม CUDA/PyTorch/torchvision และ backbone ที่สำเร็จ ไม่แทนด้วยเวอร์ชันจากเครื่องผู้ตรวจ
 4. Download/source receipt ของ ZIP ที่ใช้จริง, Task4 image ZIP/CSV headers/ID mapping, positional mapping ของ Task1/2/3/5 และหลักฐาน Train+Val ตอนรันจริง ขณะนี้มี local archive inventory/datacards และตรวจ sample IDs แล้ว แต่ยังไม่ปิดประเด็นข้างต้น ไม่ต้อง commit datasets ขนาดใหญ่
@@ -84,6 +104,7 @@ Task5 ใช้ GMM probabilities และเกณฑ์ expected-F3 เพื
 python -m pip install -r requirements-notebooks.txt
 python tools/validate_notebooks.py
 python tools/check_submission_replay.py
+python tools/audit_training_notebook.py
 ```
 
 หากมี archive/CSV ในเครื่องแล้ว ตรวจเพิ่มเติมโดยแทน path ของตนเอง:
@@ -94,6 +115,6 @@ python tools/check_submission_replay.py --competition-zip "/path/to/player-intel
 
 ตัวตรวจเพิ่มการรันต้นฉบับ consensus ด้วย baseline เดียวกับ replay ใน temporary directory (override เฉพาะ BASE/OUT paths) และตรวจ snapshots/output bytes ตรงกัน ผลใน [verification.json](verification.json) ไม่ใช่การฝึก Task2 สองรอบที่ขาด ตัวเลือก archive/reference อ่านข้อมูลเดิม ไม่เขียนทับไฟล์เหล่านั้น
 
-ผลตรวจซ้ำ: **11 Notebook, 60 code cells, 14 embedded programs, 41 copied cells** ผ่าน schema/syntax/provenance ตรวจ replay/consensus ด้วย standard library และ local ZIP check แล้ว รันตรวจบน Python 3.13; ไม่ใช่ environment ฝึกต้นฉบับ ไม่ได้ทดสอบ installation ของ model dependencies, GPU runtime, data/image downloads, Jupyter UI rendering, training/inference ครบ pipeline หรือ Kaggle evaluator/score
+ผลตรวจ legacy ก่อนรับไฟล์ใหม่: **11 Notebook, 60 code cells, 14 embedded programs, 41 copied cells**; ผลปัจจุบัน 12/78/16/41 ตามส่วนบน ผ่าน schema/syntax/provenance, CSV-only replay และการอ่าน saved-output consistency รัน local บน Python 3.13 และกำหนด CI Python 3.11 ไม่ใช่การฝึกซ้ำ ไม่ได้ทดสอบ model dependency installation/GPU runtime, data/image downloads, Jupyter UI rendering, full training/inference หรือ Kaggle evaluator/score
 
 ตรวจ `.gitignore` ด้วย `git check-ignore` ครอบคลุมตัวอย่าง dataset/checkpoint/secret/temp และตรวจ tracked file inventory ก่อน commit อย่างไรก็ตาม .gitignore ไม่ใช่ secret scanner และป้องกันไฟล์ที่ถูก force-add หรือข้อมูลที่ฝังใน Notebook ไม่ได้ ข้อมูลฝังที่อนุญาตให้เก็บครั้งนี้เป็น baseline/snapshots เดิมขนาดเล็กสำหรับตรวจ replay ไม่ใช่ test labels

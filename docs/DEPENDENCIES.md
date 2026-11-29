@@ -2,7 +2,7 @@
 
 `requirements.txt` มาจาก import, dynamic import และ CLI ที่เรียกในต้นฉบับ รวมถึง Python source ที่ฝังเป็น string ในเซลล์ ไม่ใช่ `pip freeze` ของเครื่องผู้ตรวจ
 
-ตรวจซ้ำแบบ static ครอบคลุม imports ใน Notebook ต้นฉบับทั้ง 4 ไฟล์, embedded library/runner/worker และ `REQUIRED_PACKAGES` ของ setup พบ third-party packages 16 ชื่อตรงกับรายการใน requirements ทั้งหมด ไม่มี dependency ที่ขาดจากกลุ่มนี้ การตรวจ coverage ไม่ใช่การทดสอบติดตั้งหรือ runtime compatibility และยังไม่เพิ่มเลขเวอร์ชันที่ไม่มีหลักฐาน
+ฐาน legacy 4 ไฟล์มี third-party packages 16 ชื่อ ตรวจ source ใหม่รวมเป็น 17 โดยเพิ่ม `threadpoolctl` ที่ import ใน structural Task3 cell 23; `Ridge` มาจาก scikit-learn ที่มีอยู่แล้ว ครอบคลุม imports, embedded library/runner/worker และ startup declarations การตรวจ coverage ไม่ใช่การทดสอบติดตั้งหรือ runtime compatibility และยังไม่เพิ่มเลขเวอร์ชันที่ไม่มีหลักฐาน
 
 | Package | หลักฐาน (cell index เริ่มที่ 0) |
 | --- | --- |
@@ -19,8 +19,11 @@
 | optuna | FULL cell 1 ประกาศใน `REQUIRED_PACKAGES`; ไม่พบการเรียก tuner ในโค้ดที่รับมา |
 | tqdm | FULL embedded Task4 worker (`tqdm.auto`) |
 | ipython | FULL embedded Task4 worker (`IPython.display`) |
+| threadpoolctl | training notebook ใหม่ cell 23 (`threadpool_limits`) |
 
 `nbformat` และ `jupyterlab` ใน `requirements-notebooks.txt` เป็นเครื่องมือสำหรับตรวจ schema และเปิด Notebook ที่เพิ่มในการจัด repository ไม่อ้างว่าเป็น model dependency เดิม ส่วน replay ใช้ Python standard library เท่านั้น
+
+CI ติดตั้งเฉพาะ `requirements-ci.txt` ที่ pin `nbformat==5.10.4` ตามเวอร์ชันเครื่องมือตรวจที่ใช้จริง ไม่ติดตั้ง model requirements และไม่อ้างว่าเป็น historical training lockfile ส่วน `audit_training_notebook.py` ใช้ standard library อ่าน AST/outputs เท่านั้น
 
 `google.colab.userdata` เป็น API ของ Colab สำหรับอ่าน Secrets ไม่ใช่ package ที่ให้ติดตั้งบน Windows เมื่อใช้ข้อมูล local ให้ตั้ง `DOWNLOAD_DATA=False` ก่อนรันเซลล์ downloader; โมดูลมาตรฐาน เช่น `json`, `csv`, `zlib`, `fcntl` (Linux) และ `msvcrt` (Windows) ไม่ใส่ใน requirements
 

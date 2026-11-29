@@ -18,10 +18,16 @@ LightGBM, XGBoost (categorical), CatBoost และ tabular ResNet เริ่�
 
 [ต้นฉบับ consensus](../sources/original/cpe342_last_try_task2_consensus.ipynb) และ [submission replay](../submission/README.md) ใช้ผลทำนายสองรอบที่ฝังเป็น snapshots เพื่อเปลี่ยน Casual→Grinder 77 แถว และ Casual→Social 56 แถวตาม consensus นี่เป็น post-processing ของ predictions ไม่ใช่การฝึกใหม่หรือการนำ test predictions กลับไป fit โมเดล
 
-**ยังขาดโค้ดฝึกจริงของสองรอบที่สร้าง snapshots** และ receipt ที่เชื่อมกับโมเดล จึงไม่อ้างว่า FULL Task2 ที่แยกนี้สร้างผล final consensus ได้เอง และยังตรวจที่มาว่าเป็นผลงานเฉพาะทีม/ไม่มี test-label usage ในขั้นตอนที่หายไปไม่ได้ ไม่มีการสร้าง training code ทดแทน
+มี source ของ Task2 สองรอบใน Notebook ใหม่แล้ว แต่ **ยังขาดหลักฐานว่าเป็นรอบที่สร้าง historical snapshots เดิม** จึงไม่อ้างว่า FULL Task2 หรือ source ใหม่สร้าง final consensus เดิมได้เอง ยังต้องมี predictions/run receipts ที่เชื่อม source กับผลราย ID โดยไม่สร้าง training code ทดแทน
 
 โค้ดเดิมไม่อ่าน `val.csv`; การรวม Train+Val และหลักฐานอื่นยังต้องตรวจตาม [audit](../docs/AUDIT.md)
 
 ตรวจซ้ำแล้ว `SNAPSHOTS` ของต้นฉบับ consensus กับ replay ตรงกัน และรันโค้ด CSV-only ทั้งสองชุดด้วย baseline เดียวกันได้ output bytes/hash เดียวกัน ผลนี้ยืนยัน post-processing แต่ไม่เติมหลักฐานการฝึกสองรอบที่ขาด ไฟล์แนบชื่อ `(1)` มี bytes ตรงกับไฟล์ archive เดิมตาม [provenance](../docs/PROVENANCE.md)
 
 local ZIP มี train/test และไม่มี validation CSV แยก; Task2 test มี 25,889 แถว แต่ `player_id` คนละ namespace กับ sample และ assembly ใช้ตำแหน่ง จึงยังต้องยืนยัน mapping จากหลักฐานจริง ดู [ผลตรวจ ZIP](../docs/local_archive_audit.json)
+
+## Additional training source และ consensus 124
+
+[Notebook ใหม่](../sources/original/CPE342_Training_Task1_5.ipynb) cells 12/14/16/18 มี base training, LightGBM+CatBoost round1, weighted/prior/offset round2 และ saved output consensus 73+51=124 เทียบ baseline ใหม่ ไม่ใช่ baseline CSV เดิมที่เปลี่ยน 77+56=133 จำนวนที่ต่าง 9 ไม่บอกว่าแตกต่างเพียง 9 ID เพราะไม่มี `task2_consensus_audit.csv`/round arrays ใหม่ให้เทียบ
+
+ทั้งสอง `run_supervised` คืน `q[k]` แม้ logs เป็น `promote:false` จึงไม่อ้างว่า challenger ผ่าน promotion gate แล้ว Source เก็บไว้ตามเดิม ไม่แก้ logic ที่จะเปลี่ยน predictions มี order SHA guard ตรง local Task2 test แต่ยังไม่พิสูจน์ mapping ไป sample IDs หรือที่มาของ historical snapshots ดู [review](../docs/TRAINING_NOTEBOOK_REVIEW.md)

@@ -34,6 +34,17 @@
       "cell_count": 8,
       "code_cells": 4,
       "saved_output_count": 0
+    },
+    {
+      "path": "sources/original/CPE342_Training_Task1_5.ipynb",
+      "sha256": "5c38df21663d7dd0e229525788ac9cbe6345bb6f99004e13e3274dd0d6ec6074",
+      "bytes": 251881,
+      "cell_count": 37,
+      "code_cells": 18,
+      "saved_output_count": 15,
+      "role": "additional_training_with_recorded_outputs",
+      "used_to_build_legacy_task_notebooks": false,
+      "historical_submission_origin_verified": false
     }
   ],
   "instruction_pdf": {

@@ -30,3 +30,9 @@ FULL มี fallback backbone candidates ในเซลล์เดิม เ�
 FULL บันทึกภายใต้ `/content/anti_production_l4/task4/quality_runs/` รวม fold predictions/receipts, `ensemble_report.json`, `task4_only.csv` และ shared checkpoint `tasks1235/test_pred_task4.npy` Lite บันทึกใน `/content/anti_lite_l4/run_*/task4_only.csv` (เฉพาะ `id,task4`, ไม่ใช่ submission ครบห้า Task) ไม่มี artifacts เหล่านี้ถูกสร้างใหม่หรืออัปโหลดใน PR
 
 ทั้งสองสูตรอ่าน train เท่านั้น ยังยืนยัน Train+Val ไม่ได้ และ holdout ที่ใช้เลือกสูตรไม่ใช่คะแนน Kaggle ดู [audit](../docs/AUDIT.md)
+
+## Additional training source: two-fold Lite
+
+[Notebook ใหม่](../sources/original/CPE342_Training_Task1_5.ipynb) cells 25/27/29/31/32 เป็นสูตรอีกชุด ใช้ทั้ง ConvNeXt-Small และ EfficientNet-B0 บน folds 0,1 พร้อม saved logs ไม่ใช่ legacy FULL หรือ one-fold Lite ด้านบน worker ต้องการ root CSV `id,file_name,label` สำหรับ train และ `id,file_name` สำหรับ test พร้อม `train/<file_name>`, `test/<file_name>`
+
+cell 32 ตรวจ ID sets/uniqueness แล้ว `.loc[sample_ids]` ก่อน checkpoint แต่ยังขาด actual image ZIP/header/hash receipts และ prediction CSV ให้ตรวจ binding อิสระ จึงรายงานว่า **มี source assertion และ supplied logs** ไม่ใช่ input/mapping verified ผลสอง folds ที่บันทึกไว้ไม่ยืนยันคะแนน 0.82365 หรือการสร้าง Task4 historical predictions ดู [review](../docs/TRAINING_NOTEBOOK_REVIEW.md)

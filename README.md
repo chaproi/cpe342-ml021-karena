@@ -23,7 +23,7 @@ Tasks 1, 2, 3, 5 เริ่มโมเดลจากต้น ส่วน T
 ```text
 Task1/ ... Task5/          # README และ notebook ที่คัดเซลล์จริง พร้อม dependencies
 Task4/task4_lite.ipynb     # สูตร Lite คนละการทดลองกับ FULL
-sources/original/         # Notebook 4 ไฟล์ สำเนาต้นฉบับแบบ byte-for-byte
+sources/original/         # Notebook 5 ไฟล์ สำเนาต้นฉบับแบบ byte-for-byte
 submission/               # สร้าง CSV ซ้ำจาก predictions ที่ฝังไว้; ไม่ฝึกโมเดล
 docs/
   CPE342_Project_Instruction.pdf
@@ -33,6 +33,9 @@ docs/
   source_manifest.json    # SHA-256 ของต้นฉบับ
   verification.json       # ผลตรวจ CSV replay; ไม่ใช่หลักฐานคะแนน
   local_archive_audit.json # hashes/schema/ID checks จาก ZIP ในเครื่อง; ไม่มีข้อมูลดิบ
+  TRAINING_NOTEBOOK_REVIEW.md # เปรียบเทียบ training ใหม่กับ historical source
+  training_notebook_audit.json # อ่าน source/outputs ใหม่; ไม่รันการฝึก
+  CI.md                   # ขอบเขต GitHub Actions ที่ไม่ฝึกโมเดล
 tools/                    # เครื่องมือจัดไฟล์และตรวจ; ไม่มีโค้ดฝึกโมเดลใหม่
 requirements.txt          # dependencies ของต้นฉบับ; ไม่ใช่ historical lockfile
 requirements-notebooks.txt # เครื่องมือเปิดและตรวจ Notebook
@@ -48,6 +51,7 @@ python -m venv .venv
 python -m pip install -r requirements-notebooks.txt
 python tools/validate_notebooks.py
 python tools/check_submission_replay.py
+python tools/audit_training_notebook.py
 ```
 
 บน Linux/Colab ใช้ `source .venv/bin/activate` แทนคำสั่ง activate ของ Windows เครื่องมือตรวจโครงสร้างอ่าน Notebook และ compile syntax เท่านั้น ส่วน replay รันเฉพาะโค้ดจัด CSV ด้วย standard library ใน temporary directory ไม่มีการโหลดข้อมูลหรือโมเดล
@@ -78,7 +82,11 @@ python tools/check_submission_replay.py --competition-zip "C:\path\player-intell
 
 ## สถานะหลักฐาน
 
-พบโค้ดครบห้า Task และเก็บต้นฉบับไว้ แต่ **ยังยืนยันการสร้างผลทำนายตั้งแต่ข้อมูลดิบจนถึงคะแนน 0.82365 ไม่ได้** ทุกต้นฉบับไม่มี saved outputs; ยังขาด logs/OOF, environment ที่รันจริง, code ของ Task2 สองรอบที่สร้าง consensus snapshots และข้อมูล/receipt ที่เชื่อม baseline กับผลฝึกแต่ละ Task
+พบโค้ดครบห้า Task และเก็บต้นฉบับไว้ แต่ **ยังยืนยันการสร้างผลทำนายตั้งแต่ข้อมูลดิบจนถึงคะแนน 0.82365 ไม่ได้** ต้นฉบับเดิม 4 ไฟล์ไม่มี saved outputs ส่วน [training notebook ที่เพื่อนส่งเพิ่ม](sources/original/CPE342_Training_Task1_5.ipynb) มี source Task1-5, Task2 สองรอบ และ 15 output blocks ที่บันทึกไว้ ใช้เป็นหลักฐานเพิ่มเติม ไม่ใช่การแทน historical source หรือหลักฐานว่าผลิต submission เดิม
+
+รอบใหม่บันทึก consensus **124 = 73+51** บน baseline ที่ฝึกใหม่ ต่างจาก historical replay **133 = 77+56** ยังไม่มี arrays/audit CSV ใหม่ให้เทียบราย ID ดู [ผลตรวจอย่างละเอียดและสถานะ Reviewer 5 ข้อ](docs/TRAINING_NOTEBOOK_REVIEW.md) คะแนนที่อยู่ใน saved outputs เป็นข้อมูลที่ได้รับมา ไม่ใช่คะแนนที่ผู้ตรวจคำนวณขึ้นใหม่
+
+เพิ่ม [GitHub Actions](.github/workflows/source-integrity.yml) ตรวจ schema/syntax/hash/CSV replay และ source/outputs audit โดยไม่ฝึกโมเดล อ่านขอบเขตและดู run จริงตาม [CI.md](docs/CI.md) `main` เป็น **Base Branch ที่ต้องการ merge หลัง review ผ่าน** การตั้ง base ไม่อนุญาตให้ merge ทันที และไม่มี auto-merge
 
 โค้ดเดิม Task1-4 อ่าน `train.csv` ไม่ได้อ่าน `val.csv`; PDF ระบุให้รวม Train+Val ยังไม่มีหลักฐานว่า `train.csv` เดิมรวมมาแล้ว จึงคงโค้ดเดิมและรายงานข้อจำกัด ไม่เพิ่มการทดลองใหม่แทนผลงานเดิม ดูรายการทั้งหมดใน [docs/AUDIT.md](docs/AUDIT.md)
 

@@ -10,6 +10,7 @@ ORIGINALS = ROOT / "sources" / "original"
 FULL = "cpe342_anti_full_l4.ipynb"
 LITE = "cpe342_task4_anti_lite_l4.ipynb"
 REPLAY = "CPE342_Submission_0.82365.ipynb"
+ADDITIONAL_TRAINING = "CPE342_Training_Task1_5.ipynb"
 TASK_CELLS = {1: 5, 2: 6, 3: 7, 4: 8, 5: 9}
 LABEL_GUARD = '''# Added packaging guard; no model or feature changes.
 import csv
@@ -101,13 +102,17 @@ def main():
         write_notebook(destination, original["metadata"], cells, name)
 
     sources = []
-    for path in sorted(ORIGINALS.glob("*.ipynb")):
+    for path in sorted(ORIGINALS.glob("*.ipynb"), key=lambda p: p.name.casefold()):
         nb = json.loads(path.read_text(encoding="utf-8"))
         sources.append({"path": path.relative_to(ROOT).as_posix(),
                         "sha256": digest(path.read_bytes()), "bytes": path.stat().st_size,
                         "cell_count": len(nb["cells"]),
                         "code_cells": sum(c["cell_type"] == "code" for c in nb["cells"]),
                         "saved_output_count": sum(len(c.get("outputs", [])) for c in nb["cells"])})
+        if path.name == ADDITIONAL_TRAINING:
+            sources[-1].update(role="additional_training_with_recorded_outputs",
+                               used_to_build_legacy_task_notebooks=False,
+                               historical_submission_origin_verified=False)
     pdf = ROOT / "docs" / "CPE342_Project_Instruction.pdf"
     manifest = {"schema_version": 1, "source_repository_base": "4d1cf6a",
                 "import_origin": "Existing local Downloads files; filenames retained verbatim.",

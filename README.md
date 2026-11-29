@@ -6,6 +6,10 @@
 
 ใช้ branch `codex/ml021-submission-structure` / PR #1 เป็นฐานส่ง source ภายใน **30 พฤศจิกายน 2026** โค้ดต้นฉบับและผลทำนายเดิมคงไว้ อ่านสถานะผ่าน/รอหลักฐานใน [รายงานตรวจสอบ](docs/AUDIT.md) ก่อน merge; PR scaffold #2 ถูกแทนที่ด้วยงานนี้
 
+ดู [Final Submission Checklist](docs/FINAL_SUBMISSION_CHECKLIST.md) ที่แยก **Passed / Incomplete / Not Required** ตาม PDF หน้า 5-6,13: source มีครบห้า Task แต่ report/LEB2/Kaggle และ compliance บางส่วนยังไม่ยืนยัน CSV ระหว่างทดลองไม่ใช่ไฟล์ที่ PDF ระบุให้ส่งแยก จึงไม่ต้องขอหรือสร้างเพิ่มเพื่อปิด review ในรอบนี้ ข้อจำกัด reproducibility ยังคงบันทึกไว้
+
+source อยู่บน [branch ของ PR #1](https://github.com/chaproi/cpe342-ml021-karena/tree/codex/ml021-submission-structure) ขณะที่ main ยังไม่ได้รับการ merge ควรส่งลิงก์ branch/commit ที่มี code และตรวจรูปแบบส่งตามประกาศ LEB2 แยกต่างหาก
+
 ## งานและโมเดลในต้นฉบับ
 
 | โฟลเดอร์ | งาน / target | วิธีในโค้ดเดิม | การประเมิน |
@@ -28,6 +32,7 @@ submission/               # สร้าง CSV ซ้ำจาก predictions �
 docs/
   CPE342_Project_Instruction.pdf
   AUDIT.md                # สิ่งที่ตรวจได้ ข้อจำกัด และหลักฐานที่ยังขาด
+  FINAL_SUBMISSION_CHECKLIST.md # ข้อบังคับส่งงาน / reviewer evidence / ข้อจำกัด
   PROVENANCE.md           # cell mapping และ dependencies
   DEPENDENCIES.md         # ที่มาของแต่ละ dependency
   source_manifest.json    # SHA-256 ของต้นฉบับ

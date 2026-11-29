@@ -2,6 +2,14 @@
 
 ตรวจตามไฟล์ต้นฉบับที่พบและ PDF วันที่ 29 พฤศจิกายน 2026 ไม่มีการฝึกโมเดลใหม่ การจัดโครงสร้างนี้ยังไม่ใช่คำรับรองว่าการทดลองเดิมผ่านกติกาทุกข้อ
 
+## ขอบเขตส่งอาจารย์กับ Reviewer evidence
+
+ตรวจ PDF หน้า 5-6 และ 13 ซ้ำแล้ว งานส่งคือ Kaggle, Technical Report และ Source Code (GitHub repository แยก Task) ไม่พบข้อกำหนดให้ส่ง CSV ระหว่างทดลองแยก เช่น `task2_consensus_audit.csv`, `task4_only.csv` หรือ submission รอบใหม่ ดู [Final Submission Checklist](FINAL_SUBMISSION_CHECKLIST.md) สำหรับ Passed / Incomplete / Not Required
+
+รอบนี้ไม่ขอและไม่สร้าง CSV/receipts เพิ่มเพื่อปิด reviewer gate รายการหลักฐานที่ยังไม่มีด้านล่างเป็น **ข้อจำกัด reproducibility** ไม่ใช่รายการ artifact ที่ต้องแนบ source ตาม PDF การส่ง CSV ใน Kaggleตามหน้า 6 ยังเป็นข้อกำหนดของการแข่งขัน และ Train+Val ตามหน้า 13 ยังคง Incomplete จนกว่าจะยืนยันได้ ไม่ใช้ Not Required ของไฟล์เสริมแทนการผ่านกติกา
+
+สถานะ review ที่อ่านก่อนแก้รอบนี้ยังเป็น **Changes Requested** แม้ CI ของ head f1f2d30 ผ่านแล้ว ไม่อ้างว่า reviewer อนุมัติหรืออนุญาต merge; `main` เป็น intended merge base หลัง review/authorization เท่านั้น
+
 ## ตรวจเพิ่มเติมหลังรับ training notebook
 
 นำเข้า `sources/original/CPE342_Training_Task1_5.ipynb` แบบ byte-for-byte SHA-256 `5c38df21663d7dd0e229525788ac9cbe6345bb6f99004e13e3274dd0d6ec6074` มี 37 cells / 18 code cells / 15 saved output blocks คง Notebook เดิมทั้ง 11 และ PDF ไว้ทั้งหมด ไม่ลบ/เขียนทับ source หรือผลทำนายเดิม อ่าน [ผลเปรียบเทียบ](TRAINING_NOTEBOOK_REVIEW.md) และ [machine-readable audit](training_notebook_audit.json) โดยไม่ได้ execute training cells
@@ -18,7 +26,7 @@
 
 ผลตรวจปัจจุบัน **12 Notebook, 78 code cells, 16 embedded programs, 41 copied cells** ผ่าน schema/syntax/hash; original archive ใหม่ยอมรับ saved outputs ตาม SHA-256/manifest ไม่ล้างหรือสร้าง outputs เพิ่ม มี [CI workflow](../.github/workflows/source-integrity.yml) ตาม [CI.md](CI.md) ตรวจแบบไม่ฝึกและดู run จริงบน PR ไม่ถือว่า workflow file เพียงอย่างเดียวเป็น successful run
 
-ทีมยืนยันว่า artifacts จาก Colab ยังไม่ได้รับมาแยกต่างหาก พาธ `/content/...` ที่บันทึกไว้จึงไม่ใช่ไฟล์ที่อ้างว่าอ่านได้ใน workspace นี้ ไม่สร้าง predictions/training receipts ทดแทน รายการไฟล์เดิมที่ต้องขอและเหตุผลอยู่ท้าย [training notebook review](TRAINING_NOTEBOOK_REVIEW.md#ไฟล์ที่จำเป็นต้องขอจากเพื่อนเพื่อปิดข้อค้าง)
+ทีมยืนยันว่า artifacts จาก Colab ยังไม่ได้รับมาแยกต่างหาก พาธ `/content/...` ที่บันทึกไว้จึงไม่ใช่ไฟล์ที่อ้างว่าอ่านได้ใน workspace นี้ ไม่สร้าง predictions/training receipts ทดแทน รายการหลักฐานเสริมที่ reviewer เคยขอและเหตุผลคงไว้ท้าย [training notebook review](TRAINING_NOTEBOOK_REVIEW.md#หลักฐานเสริมของ-reviewer-ไม่ใช่ไฟล์บังคับส่ง) โดยไม่ขอไฟล์เพิ่มในรอบนี้
 
 Base ของ PR คือ `main` ที่ต้องการ merge หลัง reviewer ตรวจผ่านและได้รับอนุญาตในขั้นถัดไป การตั้ง base ไม่ได้อนุญาต merge ทันที **ไม่มี merge หรือ auto-merge ในงานนี้** Reviewer 5 ข้ออ้างอิง review จริงและแยกสถานะใน [ตารางท้าย review](TRAINING_NOTEBOOK_REVIEW.md#ข้อทักท้วง-reviewer-5-ข้อ) ข้อ 1 แก้ความกำกวม, ข้อ 2/3 ยังปิดได้บางส่วน, ข้อ 4 เพิ่ม reproducible CI, ข้อ 5 คง qualification ของคะแนน
 

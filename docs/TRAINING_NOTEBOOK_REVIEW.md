@@ -6,6 +6,8 @@ SHA-256: `5c38df21663d7dd0e229525788ac9cbe6345bb6f99004e13e3274dd0d6ec6074` (251
 
 ทุก cell index ในเอกสารนี้เริ่มที่ **0** ตาม JSON ไม่ใช่ execution count
 
+เอกสารนี้บันทึกข้อจำกัด source/reproducibility และ reviewer evidence ไม่ใช่รายการ artifact บังคับส่งอาจารย์ ตาม PDF หน้า 5-6 ต้องมี Kaggle, report และ source แยก Task แต่ไม่ระบุให้แนบ CSV ระหว่างทดลองเหล่านี้เป็นไฟล์ส่งแยก รอบนี้ไม่ขอหรือสร้าง CSV เพิ่ม ดู [Final Submission Checklist](FINAL_SUBMISSION_CHECKLIST.md) โดยยังคง Train+Val/mapping/score limitations ไว้
+
 ## บทบาทและความต่างจาก legacy source
 
 | ส่วน | เซลล์ใหม่ | ความต่างที่พบ |
@@ -69,9 +71,9 @@ Task3 structural selection และ Task4 pooled holdout model/blend selection 
 
 ดูภาพรวมสถานะใน [AUDIT.md](AUDIT.md) และวิธีตรวจแบบไม่ฝึกใน [CI.md](CI.md)
 
-## ไฟล์ที่จำเป็นต้องขอจากเพื่อนเพื่อปิดข้อค้าง
+## หลักฐานเสริมของ Reviewer (ไม่ใช่ไฟล์บังคับส่ง)
 
-ขอไฟล์เดิมจากรันที่บันทึกไว้ หากยังมีอยู่ โดยไม่ต้องฝึกซ้ำหรือสร้าง receipt ย้อนหลัง:
+รายการต่อไปนี้เคยระบุเพื่อปิดข้อจำกัด reviewer/reproducibility เท่านั้น **Not Required เป็น artifact ส่งแยกตาม PDF หน้าที่ตรวจ** ไม่ขอไฟล์เหล่านี้เพิ่มในรอบนี้ ไม่ฝึกซ้ำ ไม่สร้าง predictions หรือ receipt ย้อนหลัง และไม่ใช้การไม่มีไฟล์เสริมเป็นข้อสรุปว่า source ทั้งห้า Task ขาด:
 
 | ไฟล์เดิม | เหตุผล |
 | --- | --- |

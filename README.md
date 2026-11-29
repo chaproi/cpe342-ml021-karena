@@ -1,2 +1,72 @@
-# cpe342-ml021-karena
-Machine Learning Project - Karena Player Intelligence System (Team ML021)
+# Karena Player Intelligence System - ML021
+
+โครงการวิชา **CPE342 Machine Learning, KMUTT (1/2026)** จัดโค้ดต้นฉบับแยกตาม Task ตาม [เอกสารเกณฑ์งาน](docs/CPE342_Project_Instruction.pdf) หน้า 6
+
+**Public Leaderboard สุดท้าย: 0.82365 ตามข้อมูลที่ทีมแจ้ง** ยังไม่มีภาพ Leaderboard หรือ submission receipt สำหรับตรวจยืนยันคะแนนโดยอิสระ การตรวจครั้งนี้ไม่ฝึกโมเดล ไม่ส่ง Kaggle และไม่สร้างคะแนน Validation เพิ่ม
+
+## งานและโมเดลในต้นฉบับ
+
+| โฟลเดอร์ | งาน / target | วิธีในโค้ดเดิม | การประเมิน |
+| --- | --- | --- | --- |
+| [Task1](Task1/README.md) | Anti-Cheat / `is_cheater` | LightGBM สองแบบ, XGBoost, CatBoost, tabular ResNet | F2, OOF threshold tuning |
+| [Task2](Task2/README.md) | Player Segment / `segment` | LightGBM, XGBoost, CatBoost, tabular ResNet, nested target encoding | Macro-F1, OOF class multipliers |
+| [Task3](Task3/README.md) | Monthly Spending / `spending_30d` | Quantile-hurdle, anchor ratio, direct regressors, tabular ResNet | `1 / (1 + sum(abs(y-pred))/sum(y))` |
+| [Task4](Task4/README.md) | Game Title / `game_title` | FULL: ConvNeXt, EVA02/DINOv2, Swin; Lite: ConvNeXt-Small และ EfficientNet-B0 | Macro-F1 |
+| [Task5](Task5/README.md) | Account Security / `is_anomaly` | Tail scores, Mahalanobis, Isolation Forest, denoising autoencoder, GMM | F3 ใช้ประเมินโดยผู้จัด; ไม่มี local labeled score |
+
+Tasks 1, 2, 3, 5 เริ่มโมเดลจากต้น ส่วน Task4 ใช้ pretrained ได้ ห้ามนำ test labels หรือผลทำนาย test ไปสร้าง training labels; ห้ามใช้ AutoML และห้ามแชร์โค้ด/ผลทำนายข้ามทีม (PDF หน้า 13) Task5 มีข้อกำหนดเฉพาะเป็นข้อมูลไร้ label ใน `test.csv` เท่านั้น (หน้า 23) อ่านข้อจำกัดใน [รายงานตรวจสอบ](docs/AUDIT.md) ก่อนอ้างว่าทำตามกติกาครบ
+
+## โครงสร้าง
+
+```text
+Task1/ ... Task5/          # README และ notebook ที่คัดเซลล์จริง พร้อม dependencies
+Task4/task4_lite.ipynb     # สูตร Lite คนละการทดลองกับ FULL
+sources/original/         # Notebook 4 ไฟล์ สำเนาต้นฉบับแบบ byte-for-byte
+submission/               # สร้าง CSV ซ้ำจาก predictions ที่ฝังไว้; ไม่ฝึกโมเดล
+docs/
+  CPE342_Project_Instruction.pdf
+  AUDIT.md                # สิ่งที่ตรวจได้ ข้อจำกัด และหลักฐานที่ยังขาด
+  PROVENANCE.md           # cell mapping และ dependencies
+  DEPENDENCIES.md         # ที่มาของแต่ละ dependency
+  source_manifest.json    # SHA-256 ของต้นฉบับ
+  verification.json       # ผลตรวจ CSV replay; ไม่ใช่หลักฐานคะแนน
+tools/                    # เครื่องมือจัดไฟล์และตรวจ; ไม่มีโค้ดฝึกโมเดลใหม่
+requirements.txt          # dependencies ของต้นฉบับ; ไม่ใช่ historical lockfile
+requirements-notebooks.txt # เครื่องมือเปิดและตรวจ Notebook
+```
+
+## ติดตั้งและตรวจโดยไม่ฝึกโมเดล
+
+สำหรับเครื่องมือตรวจ ใช้ Python ที่มี `nbformat`; ตัวอย่างสร้าง environment บน Windows:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-notebooks.txt
+python tools/validate_notebooks.py
+python tools/check_submission_replay.py
+```
+
+บน Linux/Colab ใช้ `source .venv/bin/activate` แทนคำสั่ง activate ของ Windows เครื่องมือตรวจโครงสร้างอ่าน Notebook และ compile syntax เท่านั้น ส่วน replay รันเฉพาะโค้ดจัด CSV ด้วย standard library ใน temporary directory ไม่มีการโหลดข้อมูลหรือโมเดล
+
+เปิด Notebook ด้วย `jupyter lab` จาก root ของ repository การผ่าน schema/syntax checks หมายถึงไฟล์อ่านได้ด้วย `nbformat` ไม่ได้ยืนยันการรันฝึกครบทุกเซลล์หรือการแสดงผลใน Jupyter UI
+
+## รันการทดลองเดิมเมื่อต้องการในภายหลัง
+
+**ขั้นตอนต่อไปนี้เริ่มฝึกโมเดล** ไม่ได้รันระหว่างจัด repository นี้:
+
+1. ใช้ Google Colab/Linux และเลือก NVIDIA L4 สำหรับ Notebook ที่แยกจาก FULL โค้ด setup เดิมบังคับ L4 แม้มี CPU fallback บางส่วน จึงไม่อ้างว่ารันฝึกบน Windows/CPU ได้ ใช้ Python 3.11 ตาม metadata ของ FULL เป็นจุดเริ่มต้น; environment เดิมที่รันจริงยังไม่มี lockfile
+2. ติดตั้ง `python -m pip install -r requirements.txt` ใน runtime นั้น แล้วเปิด `TaskN/taskN.ipynb` (หรือ Lite แยก runtime ตาม README Task4)
+3. เตรียมข้อมูลของผู้จัดไว้นอก Git ตาม [โครงสร้างข้อมูล](docs/PROVENANCE.md#data-layout) ก่อนรันเซลล์เตรียมข้อมูล ให้เปลี่ยน `DOWNLOAD_DATA=False` ในเซลล์ที่มี `COLAB_RUNTIME_SOURCE` และตั้ง `MANUAL_COMPETITION_ROOT`, `MANUAL_TASK4_ROOT` ในเซลล์ config ให้ตรงกับข้อมูลที่แตกไว้แล้ว `sample_submission.csv` จำเป็นแม้รันเพียง Task เดียว
+4. ถ้าต้องการใช้ downloader เดิม ให้คง `DOWNLOAD_DATA=True` และใส่ `KAGGLE_API_TOKEN` ผ่าน Colab Secrets หรือ environment ของบัญชีที่ยอมรับกติกา ห้ามใส่ token ใน Notebook ทั้ง competition download และ TA image download เป็นพฤติกรรมเดิมที่ยังไม่ได้ทดสอบในครั้งนี้
+5. รันเซลล์ตามลำดับ `RUN_TASKS=[N]` ถูกเพิ่มหลัง config เดิมเพื่อเลือกเฉพาะ Task นั้น ไม่แก้ seed, folds, features หรือ hyperparameters อ่านข้อจำกัด Train+Val ใน audit ก่อนรัน/ส่งงาน
+
+แต่ละ Task บันทึก prediction/checkpoint ตาม path เดิมใน `/content/anti_production_l4/` (Lite ใช้ `/content/anti_lite_l4/`) เซลล์ final assembly ที่ต้องรันครบห้า Task ใน runtime เดียวถูกเก็บในต้นฉบับเท่านั้น ไม่ได้ใส่ใน Notebook ราย Task การบันทึก checkpoint ราย Task ไม่ได้สร้าง submission ใหม่ครบห้าคอลัมน์โดยอัตโนมัติ
+
+สำหรับ CSV รอบสุดท้ายที่มีอยู่แล้ว เปิด [submission/reproduce_submission.ipynb](submission/reproduce_submission.ipynb) แล้วรันตามลำดับได้โดยไม่ฝึกโมเดล อ่าน [ข้อจำกัดของ replay](submission/README.md) ก่อนใช้เป็นหลักฐาน
+
+## สถานะหลักฐาน
+
+พบโค้ดครบห้า Task และเก็บต้นฉบับไว้ แต่ **ยังยืนยันการสร้างผลทำนายตั้งแต่ข้อมูลดิบจนถึงคะแนน 0.82365 ไม่ได้** ทุกต้นฉบับไม่มี saved outputs; ยังขาด logs/OOF, environment ที่รันจริง, code ของ Task2 สองรอบที่สร้าง consensus snapshots และข้อมูล/receipt ที่เชื่อม baseline กับผลฝึกแต่ละ Task
+
+โค้ดเดิม Task1-4 อ่าน `train.csv` ไม่ได้อ่าน `val.csv`; PDF ระบุให้รวม Train+Val ยังไม่มีหลักฐานว่า `train.csv` เดิมรวมมาแล้ว จึงคงโค้ดเดิมและรายงานข้อจำกัด ไม่เพิ่มการทดลองใหม่แทนผลงานเดิม ดูรายการทั้งหมดใน [docs/AUDIT.md](docs/AUDIT.md)

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "source_repository_base": "4d1cf6a",
+  "import_origin": "Existing local Downloads files; filenames retained verbatim.",
+  "notebooks": [
+    {
+      "path": "sources/original/cpe342_anti_full_l4.ipynb",
+      "sha256": "362919ec0d85aceec4039970502ff3714640c4476b2147268897458dd543be63",
+      "bytes": 214617,
+      "cell_count": 11,
+      "code_cells": 10,
+      "saved_output_count": 0
+    },
+    {
+      "path": "sources/original/cpe342_last_try_task2_consensus.ipynb",
+      "sha256": "1fecbd6a607efb6b9af9a109852e09532a863581ba38eadbd80226430264b802",
+      "bytes": 181307,
+      "cell_count": 4,
+      "code_cells": 3,
+      "saved_output_count": 0
+    },
+    {
+      "path": "sources/original/CPE342_Submission_0.82365.ipynb",
+      "sha256": "0fb24992a73a3703ab2fd3a4b4eeedd63ce14d055cd5e1398f623e48a44de29c",
+      "bytes": 520310,
+      "cell_count": 8,
+      "code_cells": 4,
+      "saved_output_count": 0
+    },
+    {
+      "path": "sources/original/cpe342_task4_anti_lite_l4.ipynb",
+      "sha256": "5e339d8358a220865774e1719e3cb89ef14d0db601b045aa0b0b8b17b4665d2c",
+      "bytes": 18250,
+      "cell_count": 8,
+      "code_cells": 4,
+      "saved_output_count": 0
+    }
+  ],
+  "instruction_pdf": {
+    "path": "docs/CPE342_Project_Instruction.pdf",
+    "sha256": "bb7e33abbd7653b834b12c0fb776ed5d4a821bf9892e6a2cd4df7566a26d1b71"
+  },
+  "task_cells_zero_based": {
+    "1": 5,
+    "2": 6,
+    "3": 7,
+    "4": 8,
+    "5": 9
+  },
+  "shared_cells_zero_based": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "excluded_full_cells": {
+    "0": "all-task introduction",
+    "10": "requires all five tasks in one runtime"
+  },
+  "derived_notebooks": [
+    "Task1/task1.ipynb",
+    "Task2/task2.ipynb",
+    "Task3/task3.ipynb",
+    "Task4/task4.ipynb",
+    "Task4/task4_lite.ipynb",
+    "Task5/task5.ipynb",
+    "submission/reproduce_submission.ipynb"
+  ]
+}

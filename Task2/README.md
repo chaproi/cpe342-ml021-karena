@@ -1,0 +1,23 @@
+# Task2 - Player Segment Classification
+
+4-class classification: `segment` (0 Casual, 1 Grinder, 2 Social, 3 Whale), metric **Macro-F1** ในโค้ดเดิม (PDF หน้า 16-17, 25 ระบุ F1)
+
+## ข้อมูลและ preprocessing
+
+อ่าน `02_multiclass_classification/train.csv` และ `test.csv` drop `player_id`, target และ `random_metric_1/2/3`; เติม categorical missing เป็น `MISSING`; สร้าง interaction ของ engagement/loyalty/skill และ spending/social/competitive ratios ใช้ nested target encoding (inner 4 folds) ภายใน outer train fold; categorical vocab มาจาก outer train fold เท่านั้น ไม่ fit encoding ด้วย test labels
+
+## โมเดลและการประเมิน
+
+LightGBM, XGBoost (categorical), CatBoost และ tabular ResNet เริ่มจากต้น ใช้ StratifiedKFold 5 folds, seed 42, OOF log-loss blend และ class multipliers ที่ปรับ Macro-F1 การตรวจ multipliers แบบ cross-fit ยังใช้ blend ที่ fit บน OOF ทั้งชุด ไม่อ้างว่าเป็น unbiased nested CV ไม่มี saved outputs/คะแนน Validation
+
+## วิธีรัน
+
+ทำตาม [README หลัก](../README.md) บน Colab **NVIDIA L4** เปิด [task2.ipynb](task2.ipynb) ตั้งข้อมูล/manual paths ก่อนรันเซลล์ตามลำดับ **Run all จะเริ่มฝึก** ต้องมี `sample_submission.csv` แม้ทำ Task2 เดียว Notebook คัด FULL cells **1,2,3,4,6** และเพิ่ม `RUN_TASKS=[2]` ผลเป็น `/content/anti_production_l4/tasks1235/test_pred_task2.npy`, `oof_task2.npy` และ `metrics_summary.json`
+
+## ความต่างจาก Task2 ใน CSV สุดท้าย
+
+[ต้นฉบับ consensus](../sources/original/cpe342_last_try_task2_consensus.ipynb) และ [submission replay](../submission/README.md) ใช้ผลทำนายสองรอบที่ฝังเป็น snapshots เพื่อเปลี่ยน Casual→Grinder 77 แถว และ Casual→Social 56 แถวตาม consensus นี่เป็น post-processing ของ predictions ไม่ใช่การฝึกใหม่หรือการนำ test predictions กลับไป fit โมเดล
+
+**ยังขาดโค้ดฝึกจริงของสองรอบที่สร้าง snapshots** และ receipt ที่เชื่อมกับโมเดล จึงไม่อ้างว่า FULL Task2 ที่แยกนี้สร้างผล final consensus ได้เอง และยังตรวจที่มาว่าเป็นผลงานเฉพาะทีม/ไม่มี test-label usage ในขั้นตอนที่หายไปไม่ได้ ไม่มีการสร้าง training code ทดแทน
+
+โค้ดเดิมไม่อ่าน `val.csv`; การรวม Train+Val และหลักฐานอื่นยังต้องตรวจตาม [audit](../docs/AUDIT.md)

@@ -1,0 +1,19 @@
+# Task3 - Player Monthly Spending Prediction
+
+Regression: `spending_30d` หน่วย THB, metric ตาม PDF หน้า 18-19, 25 คือ **NMAE = 1 / (1 + sum(abs(y-pred)) / sum(y))** (ค่ายิ่งสูงยิ่งดี)
+
+## ข้อมูลและ preprocessing
+
+อ่าน `03_regression/train.csv` และ `test.csv` drop `player_id`/target สร้าง spending ratios, historical anchors, log features, engagement/social features และ segment probabilities โดย auxiliary LightGBM classifier fit เฉพาะ Task3 train ที่มี `segment` แล้วทำนายแถว segment หายและ test ไม่ได้นำ test predictions กลับไปฝึกและไม่ใช้ spending target/test labels ใน auxiliary segment classifier
+
+## โมเดลและการประเมิน
+
+สูตรเดิมเป็น zero/positive-spending hurdle ร่วมกับ positive quantiles, anchor-ratio models, direct L1 regressors และ tabular ResNet จาก LightGBM/XGBoost/CatBoost และ random initialized network Quantile levels `[.08,.20,.32,.42,.50,.58]`; quantile blend เดิม 0.50/0.30/0.20 (LGB/Cat/XGB) ใช้ 5 folds, seed 42, stratify zero/positive spending bins ปรับ gate และ candidate blend บน OOF ด้วย NMAE; clip คำตอบ 0-350,000 ตามโค้ดเดิม
+
+Segment features สร้างก่อน outer spending CV และ probability blend เลือกจาก OOF ทั้งชุดก่อน cross-fit gate จึงไม่อ้างว่า “nested” print ใน source เป็นการ hold out ครบทั้ง pipeline ไม่มี saved outputs หรือคะแนน Validation ที่ยืนยันได้
+
+## วิธีรัน
+
+ใช้ Colab **NVIDIA L4** และ dependencies/manual data ตาม [README หลัก](../README.md) เปิด [task3.ipynb](task3.ipynb) แล้วรันตามลำดับเมื่อตั้งข้อมูลแล้ว **Run all เริ่มฝึกโมเดล** Notebook คัด FULL cells **1,2,3,4,7** และเพิ่ม `RUN_TASKS=[3]`; ต้องมี `sample_submission.csv` ผลเป็น `/content/anti_production_l4/tasks1235/test_pred_task3.npy`, `oof_task3.npy`, `metrics_summary.json` ไม่เขียน CSV ครบห้า Task
+
+โมเดลเริ่มจากต้น; ไม่เพิ่มโมเดลหรือแก้ค่าคงที่เพื่ออ้างเป็นผลงานเดิม โค้ดอ่าน train เท่านั้น ไม่มีหลักฐาน Train+Val หรือ logs เชื่อมกับ final baseline ดู [audit](../docs/AUDIT.md)

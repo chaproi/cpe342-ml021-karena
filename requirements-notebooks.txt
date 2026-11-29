@@ -1,0 +1,3 @@
+# Packaging/review tools, separate from original model dependencies.
+nbformat
+jupyterlab

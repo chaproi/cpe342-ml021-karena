@@ -2,7 +2,7 @@
 
 โครงการวิชา **CPE342 Machine Learning, KMUTT (1/2026)** จัดโค้ดต้นฉบับแยกตาม Task ตาม [เอกสารเกณฑ์งาน](docs/CPE342_Project_Instruction.pdf) หน้า 6
 
-**Public Leaderboard สุดท้าย: 0.82365 ตามข้อมูลที่ทีมแจ้ง** ยังไม่มีภาพ Leaderboard หรือ submission receipt สำหรับตรวจยืนยันคะแนนโดยอิสระ การตรวจครั้งนี้ไม่ฝึกโมเดล ไม่ส่ง Kaggle และไม่สร้างคะแนน Validation เพิ่ม
+**Public Leaderboard สูงสุด: 0.82365** — ทีมแสดงภาพ Kaggle Submission Details ของ `submission_last_try_task2_consensus.csv` ที่มีสถานะ Complete และ Public Score 0.82365 ในการสนทนา (ยังไม่ได้เก็บ receipt เป็นไฟล์ใน repository) และสมาชิกทีมยืนยันว่า `CPE342_Training_Task1_5.ipynb` คือโค้ดชุดที่ใช้สร้างผลคะแนนสูงสุด การตรวจ repository ยังไม่ได้รันจากข้อมูลดิบไปเทียบ CSV ที่ส่งจริงทุกแถว จึงแยกคำยืนยันของทีมออกจากการตรวจพิสูจน์อิสระ
 
 ใช้ branch `codex/ml021-submission-structure` / PR #1 เป็นฐานส่ง source ภายใน **30 พฤศจิกายน 2026** โค้ดต้นฉบับและผลทำนายเดิมคงไว้ อ่านสถานะผ่าน/รอหลักฐานใน [รายงานตรวจสอบ](docs/AUDIT.md) ก่อน merge; PR scaffold #2 ถูกแทนที่ด้วยงานนี้
 
@@ -87,7 +87,7 @@ python tools/check_submission_replay.py --competition-zip "C:\path\player-intell
 
 ## สถานะหลักฐาน
 
-พบโค้ดครบห้า Task และเก็บต้นฉบับไว้ แต่ **ยังยืนยันการสร้างผลทำนายตั้งแต่ข้อมูลดิบจนถึงคะแนน 0.82365 ไม่ได้** ต้นฉบับเดิม 4 ไฟล์ไม่มี saved outputs ส่วน [training notebook ที่เพื่อนส่งเพิ่ม](sources/original/CPE342_Training_Task1_5.ipynb) มี source Task1-5, Task2 สองรอบ และ 15 output blocks ที่บันทึกไว้ ใช้เป็นหลักฐานเพิ่มเติม ไม่ใช่การแทน historical source หรือหลักฐานว่าผลิต submission เดิม
+พบโค้ดครบห้า Task และเก็บต้นฉบับไว้ แต่ **ยังยืนยันการสร้างผลทำนายตั้งแต่ข้อมูลดิบจนถึงคะแนน 0.82365 ไม่ได้** ต้นฉบับเดิม 4 ไฟล์ไม่มี saved outputs ส่วน [training notebook ที่เพื่อนส่งเพิ่ม](sources/original/CPE342_Training_Task1_5.ipynb) มี source Task1-5, Task2 สองรอบ และ 15 output blocks ที่บันทึกไว้ สมาชิกทีมยืนยันว่าเป็นโค้ดที่ใช้สร้างผลคะแนนสูงสุด; อย่างไรก็ดี source/saved outputs เพียงอย่างเดียวยังไม่พิสูจน์ว่า generate historical CSV ตรงกันทุกแถว
 
 รอบใหม่บันทึก consensus **124 = 73+51** บน baseline ที่ฝึกใหม่ ต่างจาก historical replay **133 = 77+56** ยังไม่มี arrays/audit CSV ใหม่ให้เทียบราย ID ดู [ผลตรวจอย่างละเอียดและสถานะ Reviewer 5 ข้อ](docs/TRAINING_NOTEBOOK_REVIEW.md) คะแนนที่อยู่ใน saved outputs เป็นข้อมูลที่ได้รับมา ไม่ใช่คะแนนที่ผู้ตรวจคำนวณขึ้นใหม่
 

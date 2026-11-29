@@ -2,7 +2,7 @@
 
 ตรวจ `sources/original/CPE342_Training_Task1_5.ipynb` ที่เพื่อนร่วมทีมส่งมาโดยอ่าน JSON, Python AST และ saved outputs เท่านั้น **ไม่ได้ execute เซลล์ฝึก** เก็บไฟล์ใหม่แบบ byte-for-byte และคง Notebook เดิมทั้ง 11 ไฟล์ไว้
 
-SHA-256: `5c38df21663d7dd0e229525788ac9cbe6345bb6f99004e13e3274dd0d6ec6074` (251,881 bytes) มี 37 cells, 18 code cells, execution counts 1-18 และ 15 saved output blocks Metadata ระบุ Python 3.11 / Colab L4 นี่เป็นหลักฐานที่ส่งมาพร้อมไฟล์ ไม่ใช่การรับรองอิสระว่ารันจริงครบหรือสร้าง historical submission ดูผลที่อ่านซ้ำได้ใน [training_notebook_audit.json](training_notebook_audit.json)
+SHA-256: `5c38df21663d7dd0e229525788ac9cbe6345bb6f99004e13e3274dd0d6ec6074` (251,881 bytes) มี 37 cells, 18 code cells, execution counts 1-18 และ 15 saved output blocks Metadata ระบุ Python 3.11 / Colab L4 สมาชิกทีมยืนยันภายหลังว่า Notebook นี้เป็นโค้ดชุดที่ใช้สร้างผลคะแนนสูงสุด 0.82365; Saved Outputs เป็นหลักฐานที่มากับไฟล์ ไม่ใช่การรับรองอิสระว่าผลในไฟล์ตรงกับ historical submission ทุกแถว ดูผลที่อ่านซ้ำได้ใน [training_notebook_audit.json](training_notebook_audit.json)
 
 ทุก cell index ในเอกสารนี้เริ่มที่ **0** ตาม JSON ไม่ใช่ execution count
 
@@ -21,7 +21,7 @@ SHA-256: `5c38df21663d7dd0e229525788ac9cbe6345bb6f99004e13e3274dd0d6ec6074` (251
 | Task5 | 34 | detector/AE/GMM เดิมเป็นหลัก; เปลี่ยนจังหวะ export; ไม่มี label guard เพิ่มแบบ Notebook แยกเดิม |
 | Export | 36 | ประกอบผลใหม่ทั้งหมดและแสดง preview/summary; ไม่ฝัง CSV ผลใหม่หรือ SHA-256 ของไฟล์ที่เขียน |
 
-`Task1/task1.ipynb`–`Task5/task5.ipynb` และ `Task4/task4_lite.ipynb` ยังชี้ legacy source ไม่เปลี่ยนให้กลายเป็นโค้ดรอบใหม่โดยเงียบ ๆ ไฟล์ใหม่นี้เป็น additional training experiment ที่แยกบทบาทจาก [historical CSV replay](../submission/README.md)
+`Task1/task1.ipynb`–`Task5/task5.ipynb` และ `Task4/task4_lite.ipynb` ยังชี้ legacy source ไม่เปลี่ยนให้กลายเป็นโค้ดรอบใหม่โดยเงียบ ๆ ตามคำยืนยันของสมาชิกทีม ไฟล์นี้เป็นโค้ดที่ใช้กับรอบคะแนนสูงสุด; การตรวจยังแยก saved-output audit ออกจาก [historical CSV replay](../submission/README.md)
 
 ## Task2: source เพิ่มแล้ว แต่ historical snapshots ยังไม่ยืนยัน
 

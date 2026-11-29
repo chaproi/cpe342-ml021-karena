@@ -8,11 +8,11 @@
 | `cpe342_task4_anti_lite_l4.ipynb` | สูตร Task4 Lite แยกจาก FULL |
 | `cpe342_last_try_task2_consensus.ipynb` | Post-processing ของ Task2 ด้วย snapshots สองรอบ; ไม่ใช่ training notebook |
 | `CPE342_Submission_0.82365.ipynb` | ฝัง baseline CSV และ snapshots สำหรับ replay CSV สุดท้าย |
-| `CPE342_Training_Task1_5.ipynb` | source เพิ่มจากเพื่อนพร้อม saved outputs; การทดลองอีกชุด ไม่ใช่ historical submission origin ที่ยืนยันแล้ว |
+| `CPE342_Training_Task1_5.ipynb` | source เพิ่มจากเพื่อนพร้อม saved outputs; สมาชิกทีมยืนยันว่าเป็นโค้ดที่ใช้สร้างคะแนนสูงสุด แต่ยังไม่ independently replay ให้ตรง historical CSV ทุกแถว |
 
 `docs/CPE342_Project_Instruction.pdf` เป็นสำเนา PDF 28 หน้าที่พบใน Downloads เช่นกัน SHA-256 ของทุกต้นฉบับอยู่ใน [source_manifest.json](source_manifest.json) การพบไฟล์บนเครื่องยังไม่ใช่หลักฐานยืนยันผู้เขียนหรือการมีส่วนร่วมของสมาชิกทุกคน ข้อความชื่อ “Anti” และคำอธิบายเดิมคงไว้ ไม่เปลี่ยนชื่อผู้เขียนหรือสร้างประวัติผลงานใหม่
 
-ไฟล์ training เพิ่มภายหลังมี SHA-256 `5c38df21663d7dd0e229525788ac9cbe6345bb6f99004e13e3274dd0d6ec6074`, 251,881 bytes เก็บ source และ 15 saved output blocks ตามที่ได้รับ ไม่ใช้สร้าง Notebook ราย Task เดิมใหม่จากสูตรที่เปลี่ยนแล้ว ไม่อ้างว่ามีต้นทางเดียวกับ historical snapshots หรือคะแนน 0.82365 [review](TRAINING_NOTEBOOK_REVIEW.md) ระบุ cells, source differences, 124/133 และ evidence gaps อย่างชัดเจน
+ไฟล์ training เพิ่มภายหลังมี SHA-256 `5c38df21663d7dd0e229525788ac9cbe6345bb6f99004e13e3274dd0d6ec6074`, 251,881 bytes เก็บ source และ 15 saved output blocks ตามที่ได้รับ ไม่ใช้สร้าง Notebook ราย Task เดิมใหม่จากสูตรที่เปลี่ยนแล้ว มีคำยืนยันล่าสุดจากสมาชิกทีมว่าเป็นโค้ดชุดเดียวกับที่ใช้สร้างคะแนนสูงสุด 0.82365 แต่ยังไม่พิสูจน์ independently ว่า saved outputs ตรง historical snapshots/CSV เดิมทุกแถว [review](TRAINING_NOTEBOOK_REVIEW.md) ระบุ cells, source differences, 124/133 และ evidence gaps อย่างชัดเจน
 
 ## ตรวจไฟล์แนบและฐาน PR ซ้ำ
 

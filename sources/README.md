@@ -4,4 +4,4 @@
 
 ข้อความชื่อผู้เขียน การอ้างคะแนนและคำแนะนำ “Run all” ภายในเป็นข้อความเดิม ไม่ใช่ผลรับรองของการตรวจครั้งนี้ โค้ด FULL และ Lite เริ่มฝึก/ดาวน์โหลดเมื่อรันตามลำดับ ส่วนสองไฟล์ consensus/submission ทำเฉพาะ CSV post-processing/replay อ่าน [audit](../docs/AUDIT.md) และ [provenance](../docs/PROVENANCE.md) ก่อนใช้
 
-ไฟล์ training ใหม่เริ่มฝึกเมื่อ Run all และมีสูตรต่างจาก legacy หลาย Task การตรวจครั้งนี้อ่าน source/saved outputs เท่านั้น ไม่รัน training cells หรือใช้ผลใหม่แทน submission เดิม ดู [review 124/133 และ Reviewer 5 ข้อ](../docs/TRAINING_NOTEBOOK_REVIEW.md)
+ไฟล์ training ที่สมาชิกทีมยืนยันว่าใช้กับ Submission คะแนนสูงสุดเริ่มฝึกเมื่อ Run all และมีสูตรต่างจาก legacy หลาย Task การตรวจครั้งนี้อ่าน source/saved outputs เท่านั้น ไม่รัน training cells หรือใช้ผลใหม่แทน CSV เดิมโดยไม่มีหลักฐานรายแถว ดู [review 124/133 และ Reviewer 5 ข้อ](../docs/TRAINING_NOTEBOOK_REVIEW.md)

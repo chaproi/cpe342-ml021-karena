@@ -2,6 +2,8 @@
 
 4-class classification: `segment` (0 Casual, 1 Grinder, 2 Social, 3 Whale), metric **Macro-F1** ในโค้ดเดิม (PDF หน้า 16-17, 25 ระบุ F1)
 
+**เริ่มตรวจไฟล์ฝึกหลักตามคำยืนยันของทีม:** [`CPE342_Training_Task1_5.ipynb`](../sources/original/CPE342_Training_Task1_5.ipynb) **cells 12/14/16/18** ซึ่งรวม baseline, challenger สองรอบและ consensus. [`task2.ipynb`](task2.ipynb) เป็น **สูตร FULL baseline รุ่นเดิมเพื่อเปรียบเทียบ**; [historical consensus replay](../submission/README.md) ไม่ใช่โค้ดฝึก
+
 ## ข้อมูลและ preprocessing
 
 อ่าน `02_multiclass_classification/train.csv` และ `test.csv` drop `player_id`, target และ `random_metric_1/2/3`; เติม categorical missing เป็น `MISSING`; สร้าง interaction ของ engagement/loyalty/skill และ spending/social/competitive ratios ใช้ nested target encoding (inner 4 folds) ภายใน outer train fold; categorical vocab มาจาก outer train fold เท่านั้น ไม่ fit encoding ด้วย test labels
@@ -26,7 +28,7 @@ LightGBM, XGBoost (categorical), CatBoost และ tabular ResNet เริ่�
 
 local ZIP มี train/test และไม่มี validation CSV แยก; Task2 test มี 25,889 แถว แต่ `player_id` คนละ namespace กับ sample และ assembly ใช้ตำแหน่ง จึงยังต้องยืนยัน mapping จากหลักฐานจริง ดู [ผลตรวจ ZIP](../docs/local_archive_audit.json)
 
-## Additional training source และ consensus 124
+## ผลใน Notebook ฝึกหลักและ consensus 124
 
 [Notebook ใหม่](../sources/original/CPE342_Training_Task1_5.ipynb) cells 12/14/16/18 มี base training, LightGBM+CatBoost round1, weighted/prior/offset round2 และ saved output consensus 73+51=124 เทียบ baseline ใหม่ ไม่ใช่ baseline CSV เดิมที่เปลี่ยน 77+56=133 จำนวนที่ต่าง 9 ไม่บอกว่าแตกต่างเพียง 9 ID เพราะไม่มี `task2_consensus_audit.csv`/round arrays ใหม่ให้เทียบ
 

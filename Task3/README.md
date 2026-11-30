@@ -2,6 +2,8 @@
 
 Regression: `spending_30d` หน่วย THB, metric ตาม PDF หน้า 18-19, 25 คือ **NMAE = 1 / (1 + sum(abs(y-pred)) / sum(y))** (ค่ายิ่งสูงยิ่งดี)
 
+**เริ่มตรวจไฟล์ฝึกหลักตามคำยืนยันของทีม:** [`CPE342_Training_Task1_5.ipynb`](../sources/original/CPE342_Training_Task1_5.ipynb) **cells 21/23** (structural Ridge/IRLS + hurdle เทียบ baseline). [`task3.ipynb`](task3.ipynb) เป็น **สูตร FULL รุ่นเดิม** ที่เก็บไว้เป็นงานทดลองอ้างอิง
+
 ## ข้อมูลและ preprocessing
 
 อ่าน `03_regression/train.csv` และ `test.csv` drop `player_id`/target สร้าง spending ratios, historical anchors, log features, engagement/social features และ segment probabilities โดย auxiliary LightGBM classifier fit เฉพาะ Task3 train ที่มี `segment` แล้วทำนายแถว segment หายและ test ไม่ได้นำ test predictions กลับไปฝึกและไม่ใช้ spending target/test labels ใน auxiliary segment classifier
@@ -20,6 +22,6 @@ Segment features สร้างก่อน outer spending CV และ probabi
 
 local ZIP มี train/test และไม่มี validation CSV แยก Task3 test มี 25,889 แถวที่ `player_id` ไม่ซ้ำแต่ไม่ใช่ sample IDs โค้ด assembly ใช้ตำแหน่ง จึงยังต้องยืนยัน mapping ไม่เรียง ID ใหม่หรือแก้ predictions จากการคาดเดา ดู [ผลตรวจ ZIP](../docs/local_archive_audit.json)
 
-## Additional training source
+## รายละเอียด Notebook ฝึกหลักที่ทีมยืนยัน
 
-[Notebook ใหม่](../sources/original/CPE342_Training_Task1_5.ipynb) cells 21/23 ใช้ Anti เป็นตัวเทียบ แล้วเพิ่ม structural Ridge/IRLS กับ hurdle สำหรับ segment 3; saved output เลือก structural เป็นอีกการทดลอง ไม่ใช่ผล historical ที่ยืนยันแล้ว เพิ่ม dependency `threadpoolctl` ตาม import จริง เก็บ `task3.ipynb` เดิมไว้ ดู [review](../docs/TRAINING_NOTEBOOK_REVIEW.md) ยังต้องการ OOF/raw artifacts, Train+Val และ mapping provenance
+[Notebook ใหม่](../sources/original/CPE342_Training_Task1_5.ipynb) cells 21/23 ใช้ Anti เป็นตัวเทียบ แล้วเพิ่ม structural Ridge/IRLS กับ hurdle สำหรับ segment 3; saved output เลือก structural ในการรันที่บันทึกไว้ ผลนี้เป็นผลทดลองใน Notebook ไม่ใช่ Public Score และยังไม่ได้ตรวจตรงกับ historical CSV รายแถว เพิ่ม dependency `threadpoolctl` ตาม import จริง เก็บ `task3.ipynb` เดิมไว้ ดู [review](../docs/TRAINING_NOTEBOOK_REVIEW.md) ยังต้องการ OOF/raw artifacts, Train+Val และ mapping provenance

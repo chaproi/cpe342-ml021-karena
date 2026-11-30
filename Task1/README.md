@@ -2,6 +2,8 @@
 
 Binary classification: `is_cheater` (0 legitimate, 1 cheater), metric **F2 = 5PR / (4P + R)** ตาม PDF หน้า 14-15
 
+**เริ่มตรวจไฟล์ฝึกหลักตามคำยืนยันของทีม:** [`CPE342_Training_Task1_5.ipynb`](../sources/original/CPE342_Training_Task1_5.ipynb) **cell 10** (Macro-F2 threshold experiment). [`task1.ipynb`](task1.ipynb) ด้านล่างเป็น **สูตร FULL รุ่นเดิมสำหรับเปรียบเทียบ** ไม่ใช่การแยกเซลล์จาก Notebook รวม ดู [ตารางเลือกไฟล์หลัก](../README.md#เลือกไฟล์ฝึกหลักให้ตรงกับ-technical-report)
+
 ## ข้อมูลและ preprocessing
 
 ต้นฉบับอ่าน `01_binary_classification/train.csv` และ `test.csv` ลบแถว train ที่ target หายก่อน CV; drop `player_id`/target จาก features เพิ่ม ratios/interactions ของ aim, reaction, game sense, reports, account age และ missing count โค้ด comment ระบุจำนวน target ที่หาย แต่ยังไม่ได้ตรวจจำนวนกับ dataset จริง ไม่อ่าน test labels และไม่ใช้ test predictions สร้าง training labels
@@ -20,6 +22,6 @@ Notebook คัด FULL cells **1,2,3,4,5** แบบไม่แก้ experime
 
 ตรวจ local competition ZIP พบ train/test แต่ไม่มี validation CSV แยก Task1 test มี 25,889 `player_id` ไม่ซ้ำ แต่ ID ไม่ใช่ `ANS...` แบบ sample โค้ด assembly เดิมใช้ลำดับแถว จึงยังต้องยืนยัน positional mapping จากผู้จัด/ทีม จำนวนแถวตรงกันเพียงอย่างเดียวยังไม่พิสูจน์ mapping ดู [ผลตรวจ ZIP](../docs/local_archive_audit.json)
 
-## Additional training source
+## รายละเอียด Notebook ฝึกหลักที่ทีมยืนยัน
 
-[CPE342_Training_Task1_5.ipynb](../sources/original/CPE342_Training_Task1_5.ipynb) cell 10 เพิ่มการทดลอง Macro-F2 threshold และมี saved output เลือก `macro` ต่างจาก legacy positive-class F2 ของ `task1.ipynb` จึงเก็บเป็นการทดลองอีกชุด ไม่แทนโค้ด/ผลเดิม ต้องแยก metric fields และตรวจข้อกำหนด averaging ก่อนอ้างคะแนน ดู [review](../docs/TRAINING_NOTEBOOK_REVIEW.md) ยังไม่ยืนยัน Train+Val, positional mapping หรือการสร้างคะแนน 0.82365
+[CPE342_Training_Task1_5.ipynb](../sources/original/CPE342_Training_Task1_5.ipynb) cell 10 เพิ่มการทดลอง Macro-F2 threshold และมี saved output เลือก `macro` ต่างจาก legacy positive-class F2 ของ `task1.ipynb` ซึ่งเป็นคนละสูตรกับ FULL รุ่นเดิม จึงเก็บทั้งสองสูตรและแยกผลประเมินของแต่ละรอบ ไม่แทน predictions เดิมโดยไม่มีการเทียบราย ID ต้องแยก metric fields และตรวจข้อกำหนด averaging ก่อนอ้างคะแนน ดู [review](../docs/TRAINING_NOTEBOOK_REVIEW.md) ยังไม่ยืนยัน Train+Val, positional mapping หรือการสร้างคะแนน 0.82365

@@ -2,6 +2,8 @@
 
 **Unsupervised anomaly detection**, target สำหรับผู้จัดประเมิน `is_anomaly` (0 normal, 1 anomaly), metric **F3 = 10PR / (9P + R)** ตาม PDF หน้า 22-23 ไม่มี labeled training set และห้ามใช้ label ในการ fit
 
+**เริ่มตรวจไฟล์ฝึก/fit หลักตามคำยืนยันของทีม:** [`CPE342_Training_Task1_5.ipynb`](../sources/original/CPE342_Training_Task1_5.ipynb) **cell 34** (unsupervised detector/AE/GMM). [`task5.ipynb`](task5.ipynb) เป็น **สูตร FULL รุ่นเดิมที่แยก Task** และมี header guard เพิ่มในไฟล์ที่แยก แต่ guard นี้ยังไม่ถูกเพิ่มไปยัง Notebook รวม
+
 ## ข้อมูลและขอบเขตกติกา
 
 PDF หน้า 23 ระบุว่าให้เฉพาะ `test.csv` จึงคง source ที่ fit จาก features ไร้ label ใน `05_anomaly_detection/test.csv` ไม่เปลี่ยนชื่อไฟล์เพื่อซ่อนการใช้งาน ต้องอ่านข้อกำหนดเฉพาะนี้ร่วมกับกฎห้าม test training ทั่วไปในหน้า 13; หากผู้สอนตีความต่างต้องให้ผู้สอนชี้แจง ไม่อ้างว่าตรวจผ่านโดยปราศจากข้อจำกัด
@@ -24,6 +26,6 @@ PDF หน้า 23 ระบุว่าให้เฉพาะ `test.csv` จ
 
 ตรวจ local ZIP แล้ว Task5 มี `test.csv` เท่านั้นและ header ไม่มี target columns ที่ guard รู้จัก พบ 25,889 `player_id` ไม่ซ้ำแต่ไม่ใช่ sample IDs จึงยังต้องยืนยันการจับคู่ตามตำแหน่งของ assembly เดิม ดู [ผลตรวจ ZIP](../docs/local_archive_audit.json) ไม่มีการใช้ label หรือรัน detector/AE เพิ่มในการตรวจนี้
 
-## Additional training source
+## รายละเอียด Notebook หลักที่ทีมยืนยัน
 
 [Notebook ใหม่](../sources/original/CPE342_Training_Task1_5.ipynb) cell 34 เก็บ detector/AE/GMM เดิมเป็นหลักและมี saved output flagged count แต่ไม่มี measured F3 หรือ historical run receipt ยัง drop เพียง `player_id` โดยไม่มี guard เพิ่มแบบ `task5.ipynb` ที่แยกเดิม จึงต้องใช้ข้อมูลไร้ labels เท่านั้น ไม่รัน detector ซ้ำและไม่ย้ายผลใหม่ทับผลเดิม ดู [review](../docs/TRAINING_NOTEBOOK_REVIEW.md)

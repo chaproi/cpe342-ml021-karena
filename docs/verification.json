@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "CSV replay and value integrity only; no model training, dataset download or Kaggle request",
+  "notebook": "submission/reproduce_submission.ipynb",
+  "csv_sha256": "a11628fb239fcc32101f4d27be6fb5eb20c8a7dc8a4440c69258b9d12017c702",
+  "baseline_sha256": "e5727339c895f596c57d2445dd7579049645f63120588783a23c60b18fe5177c",
+  "rows": 25889,
+  "columns": [
+    "id",
+    "task1",
+    "task2",
+    "task3",
+    "task4",
+    "task5"
+  ],
+  "unique_ids": true,
+  "task_value_domains_valid": true,
+  "archived_consensus_snapshots_match_replay": true,
+  "archived_consensus_csv_matches_replay_bytes": true,
+  "task4_encoding": "numeric class IDs 0..4, as stored in the archived baseline",
+  "official_sample_ids_and_encoding_checked": false,
+  "changes_vs_baseline": {
+    "id": 0,
+    "task1": 0,
+    "task2": 133,
+    "task3": 0,
+    "task4": 0,
+    "task5": 0
+  },
+  "task2_changes_by_new_class": {
+    "1": 77,
+    "2": 56
+  },
+  "team_reported_public_leaderboard": "0.82365",
+  "leaderboard_score_independently_verified": false,
+  "training_provenance_complete": false
+}

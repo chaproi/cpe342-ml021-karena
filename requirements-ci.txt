@@ -1,0 +1,2 @@
+# Verification tools only. CI must not install model packages or execute training cells.
+nbformat==5.10.4

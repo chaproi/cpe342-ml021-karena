@@ -1,0 +1,23 @@
+# Packages imported, dynamically imported, invoked, or declared by original notebooks.
+# This is an installation list, NOT a recovered historical environment lockfile.
+numpy
+pandas
+scipy
+scikit-learn
+lightgbm
+xgboost
+catboost
+torch
+torchvision
+# Explicit version in the Lite notebook setup; FULL has no historical version pin.
+timm==1.0.22
+pillow
+# Explicit range in the Lite notebook setup.
+gdown>=5.2,<7
+kaggle
+# Declared by FULL's startup package check, although no tuning call was found.
+optuna
+tqdm
+ipython
+# Imported by the additional training notebook's Task3 structural model.
+threadpoolctl

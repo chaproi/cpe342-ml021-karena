@@ -1,0 +1,38 @@
+name: Source integrity (no training)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [codex/ml021-submission-structure, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-source:
+    name: Notebook schema, syntax, hashes and CSV replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up verification Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.11'
+      - name: Install verification tools only
+        run: python -m pip install -r requirements-ci.txt
+      - name: Check Notebook schema, syntax and original hashes without execution
+        run: python tools/validate_notebooks.py
+      - name: Replay archived CSV implementations without training
+        run: python tools/check_submission_replay.py
+      - name: Parse additional source and supplied saved outputs without execution
+        run: python tools/audit_training_notebook.py
+      - name: Rebuild packaging and verify checked-in artifacts are reproducible
+        run: |
+          python tools/build_task_notebooks.py
+          git diff --exit-code -- Task1 Task2 Task3 Task4 Task5 submission docs/source_manifest.json docs/verification.json docs/training_notebook_audit.json

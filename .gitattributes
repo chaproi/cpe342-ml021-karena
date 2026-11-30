@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Preserve imported originals byte-for-byte for source SHA-256 verification.
+sources/original/*.ipynb -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.pdf binary
